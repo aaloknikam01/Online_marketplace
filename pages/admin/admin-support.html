@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Support Tickets - Admin</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <div class="admin-header">
+      <h2>Support Tickets</h2>
+      <div id="adminWelcome"></div>
+      <a href="admin-dashboard.html" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <!-- Ticket Statistics -->
+    <div class="user-stats">
+      <div class="stat-item">
+        <span class="stat-label">Open Tickets:</span>
+        <span id="openTickets" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">In Progress:</span>
+        <span id="inProgressTickets" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Resolved:</span>
+        <span id="resolvedTickets" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Avg Response Time:</span>
+        <span id="avgResponseTime" class="stat-value">2.5h</span>
+      </div>
+    </div>
+
+    <!-- Ticket Filters -->
+    <div class="user-controls">
+      <input type="text" id="ticketSearch" placeholder="Search tickets by subject or user..." />
+      <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="open">Open</option>
+        <option value="in-progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+        <option value="closed">Closed</option>
+      </select>
+      <select id="priorityFilter">
+        <option value="">All Priority</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button onclick="createTicket()" class="generate-btn">Create Ticket</button>
+    </div>
+
+    <!-- Tickets Table -->
+    <div class="users-table-container">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Subject</th>
+            <th>User</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Last Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ticketsTableBody">
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ticket Details Modal -->
+    <div id="ticketModal" class="modal">
+      <div class="modal-content" style="max-width: 800px;">
+        <span class="close" onclick="closeTicketModal()">&times;</span>
+        <h3>Ticket Details</h3>
+        <div id="ticketDetails"></div>
+        
+        <!-- Response Form -->
+        <div style="margin-top: 2em; padding-top: 1em; border-top: 1px solid #e2e8f0;">
+          <h4>Add Response</h4>
+          <form id="responseForm">
+            <textarea id="responseText" placeholder="Type your response..." rows="4" style="width: 100%; margin-bottom: 1em;"></textarea>
+            <div style="display: flex; gap: 1em; align-items: center;">
+              <select id="ticketStatus">
+                <option value="open">Open</option>
+                <option value="in-progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+              <button type="submit">Send Response</button>
+              <button type="button" onclick="closeTicketModal()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Ticket Modal -->
+    <div id="createTicketModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeCreateTicketModal()">&times;</span>
+        <h3>Create New Ticket</h3>
+        <form id="createTicketForm">
+          <input type="text" id="newTicketSubject" placeholder="Subject" required />
+          <select id="newTicketUser" required>
+            <option value="">Select User</option>
+          </select>
+          <select id="newTicketPriority" required>
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+          </select>
+          <textarea id="newTicketDescription" placeholder="Description" rows="4" required></textarea>
+          <div class="modal-actions">
+            <button type="submit">Create Ticket</button>
+            <button type="button" onclick="closeCreateTicketModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="../../assets/js/script.js"></script>
+</body>
+</html> 

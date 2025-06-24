@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Settings Test - Admin</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Platform Settings Test</h2>
+    <p>This page tests if all settings are working correctly.</p>
+    
+    <div id="testResults" style="margin: 2em 0;"></div>
+    
+    <button onclick="runSettingsTest()">Run Settings Test</button>
+    <button onclick="clearSettings()">Clear All Settings</button>
+    <button onclick="loadDefaultSettings()">Load Default Settings</button>
+    
+    <div style="margin-top: 2em;">
+      <h3>Current Settings:</h3>
+      <pre id="currentSettings" style="background: #f5f5f5; padding: 1em; border-radius: 4px;"></pre>
+    </div>
+    
+    <div style="margin-top: 1em;">
+      <a href="admin-settings.html">Go to Admin Settings</a> |
+      <a href="admin-dashboard.html">Go to Admin Dashboard</a>
+    </div>
+  </div>
+  
+  <script src="assets/script.js"></script>
+  <script>
+    function runSettingsTest() {
+      const results = [];
+      
+      // Test 1: Check if settings can be saved and loaded
+      const testSettings = {
+        platformName: 'Test Marketplace',
+        commissionRate: 15,
+        allowRegistration: false,
+        requireEmailVerification: true,
+        allowSellerMode: false,
+        minPrice: 5,
+        maxPrice: 500,
+        maxFileSize: 50,
+        emailNewUser: false
+      };
+      
+      localStorage.setItem('platformSettings', JSON.stringify(testSettings));
+      const loadedSettings = JSON.parse(localStorage.getItem('platformSettings') || '{}');
+      
+      if (JSON.stringify(testSettings) === JSON.stringify(loadedSettings)) {
+        results.push('✅ Settings save/load: PASSED');
+      } else {
+        results.push('❌ Settings save/load: FAILED');
+      }
+      
+      // Test 2: Check feature detection functions
+      const features = ['registration', 'sellerMode', 'emailVerification', 'contentModeration'];
+      let featureTestsPassed = 0;
+      
+      features.forEach(feature => {
+        try {
+          const enabled = isFeatureEnabled(feature);
+          featureTestsPassed++;
+        } catch (error) {
+          results.push(`❌ Feature check '${feature}': FAILED - ${error.message}`);
+        }
+      });
+      
+      if (featureTestsPassed === features.length) {
+        results.push('✅ Feature detection functions: PASSED');
+      }
+      
+      // Test 3: Check settings validation
+      try {
+        const settings = getPlatformSettings();
+        if (typeof settings === 'object') {
+          results.push('✅ Settings validation: PASSED');
+        } else {
+          results.push('❌ Settings validation: FAILED');
+        }
+      } catch (error) {
+        results.push(`❌ Settings validation: FAILED - ${error.message}`);
+      }
+      
+      // Display results
+      document.getElementById('testResults').innerHTML = results.join('<br>');
+      displayCurrentSettings();
+    }
+    
+    function clearSettings() {
+      localStorage.removeItem('platformSettings');
+      alert('Settings cleared!');
+      displayCurrentSettings();
+    }
+    
+    function loadDefaultSettings() {
+      const defaultSettings = {
+        platformName: 'Digital Marketplace',
+        platformEmail: 'admin@marketplace.com',
+        commissionRate: 10,
+        currency: 'USD',
+        allowRegistration: true,
+        requireEmailVerification: false,
+        allowSellerMode: true,
+        autoApproveProducts: true,
+        minPrice: 1,
+        maxPrice: 1000,
+        paymentGateway: 'stripe',
+        payoutSchedule: 'weekly',
+        maxFileSize: 100,
+        allowedFileTypes: 'pdf,doc,docx,zip,mp4,mp3,jpg,png,psd,ai,sketch',
+        moderateContent: false,
+        allowReviews: true,
+        emailNewUser: true,
+        emailPurchase: true,
+        emailSale: true,
+        emailWeeklyReport: false,
+        minPasswordLength: 6,
+        sessionTimeout: 60,
+        requireStrongPassword: false,
+        enableTwoFactor: false
+      };
+      
+      localStorage.setItem('platformSettings', JSON.stringify(defaultSettings));
+      alert('Default settings loaded!');
+      displayCurrentSettings();
+    }
+    
+    function displayCurrentSettings() {
+      const settings = JSON.parse(localStorage.getItem('platformSettings') || '{}');
+      document.getElementById('currentSettings').textContent = JSON.stringify(settings, null, 2);
+    }
+    
+    // Display current settings on page load
+    displayCurrentSettings();
+  </script>
+</body>
+</html> 

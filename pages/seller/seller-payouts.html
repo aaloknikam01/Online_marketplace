@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payouts & Earnings - Seller</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <div class="seller-container">
+    <div class="seller-header">
+      <h2>Payouts & Earnings</h2>
+      <div id="sellerWelcome"></div>
+      <div class="header-actions">
+        <a href="seller-dashboard.html" class="back-btn">← Back to Dashboard</a>
+        <button onclick="requestPayout()" class="payout-btn">Request Payout</button>
+      </div>
+    </div>
+
+    <!-- Earnings Overview -->
+    <div class="earnings-overview">
+      <div class="earnings-card main-balance">
+        <div class="earnings-icon">💰</div>
+        <div class="earnings-info">
+          <h3>Available Balance</h3>
+          <div class="balance-amount" id="availableBalance">$0.00</div>
+          <small>Ready for payout</small>
+        </div>
+      </div>
+      <div class="earnings-card">
+        <div class="earnings-icon">⏳</div>
+        <div class="earnings-info">
+          <h3>Pending Balance</h3>
+          <div class="balance-amount" id="pendingBalance">$0.00</div>
+          <small>Processing period</small>
+        </div>
+      </div>
+      <div class="earnings-card">
+        <div class="earnings-icon">📊</div>
+        <div class="earnings-info">
+          <h3>Total Earnings</h3>
+          <div class="balance-amount" id="totalEarnings">$0.00</div>
+          <small>All time</small>
+        </div>
+      </div>
+      <div class="earnings-card">
+        <div class="earnings-icon">💳</div>
+        <div class="earnings-info">
+          <h3>Total Payouts</h3>
+          <div class="balance-amount" id="totalPayouts">$0.00</div>
+          <small>Received</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payout Settings -->
+    <div class="payout-settings">
+      <h3>Payout Settings</h3>
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label>Minimum Payout Amount</label>
+          <div class="setting-value" id="minPayoutAmount">$50.00</div>
+        </div>
+        <div class="setting-item">
+          <label>Payout Schedule</label>
+          <div class="setting-value" id="payoutSchedule">Weekly</div>
+        </div>
+        <div class="setting-item">
+          <label>Payout Method</label>
+          <div class="setting-value" id="payoutMethod">PayPal</div>
+        </div>
+        <div class="setting-item">
+          <label>Next Payout Date</label>
+          <div class="setting-value" id="nextPayoutDate">-</div>
+        </div>
+      </div>
+      <a href="seller-profile.html" class="settings-link">Update Payout Settings →</a>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="transactions-section">
+      <div class="section-header">
+        <h3>Recent Transactions</h3>
+        <div class="transaction-filters">
+          <select id="transactionFilter">
+            <option value="all">All Transactions</option>
+            <option value="sales">Sales Only</option>
+            <option value="payouts">Payouts Only</option>
+            <option value="fees">Fees Only</option>
+          </select>
+          <select id="timeFilter">
+            <option value="30">Last 30 Days</option>
+            <option value="90">Last 90 Days</option>
+            <option value="365">Last Year</option>
+            <option value="all">All Time</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="transactions-table-container">
+        <table class="transactions-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Fee</th>
+              <th>Net Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Payout History -->
+    <div class="payout-history-section">
+      <h3>Payout History</h3>
+      <div class="payout-history-container">
+        <div id="payoutHistoryList" class="payout-list">
+          <!-- Payout history will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Earnings Chart -->
+    <div class="earnings-chart-section">
+      <h3>Earnings Trend</h3>
+      <div class="chart-controls">
+        <button class="chart-period-btn active" data-period="7">7 Days</button>
+        <button class="chart-period-btn" data-period="30">30 Days</button>
+        <button class="chart-period-btn" data-period="90">90 Days</button>
+        <button class="chart-period-btn" data-period="365">1 Year</button>
+      </div>
+      <canvas id="earningsChart" width="800" height="300"></canvas>
+    </div>
+
+    <!-- Request Payout Modal -->
+    <div id="payoutModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closePayoutModal()">&times;</span>
+        <h3>Request Payout</h3>
+        <div class="payout-form">
+          <div class="payout-info">
+            <p><strong>Available Balance:</strong> $<span id="modalAvailableBalance">0.00</span></p>
+            <p><strong>Payout Method:</strong> <span id="modalPayoutMethod">PayPal</span></p>
+            <p><strong>Processing Time:</strong> 3-5 business days</p>
+          </div>
+          <div class="form-group">
+            <label for="payoutAmount">Payout Amount</label>
+            <input type="number" id="payoutAmount" step="0.01" min="50" placeholder="Enter amount" />
+            <small>Minimum payout: $50.00</small>
+          </div>
+          <div class="form-group">
+            <label for="payoutNote">Note (Optional)</label>
+            <textarea id="payoutNote" rows="3" placeholder="Add a note for this payout..."></textarea>
+          </div>
+          <div class="modal-actions">
+            <button onclick="closePayoutModal()" class="secondary-btn">Cancel</button>
+            <button onclick="submitPayoutRequest()" class="primary-btn">Request Payout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../../assets/js/script.js"></script>
+</body>
+</html> 

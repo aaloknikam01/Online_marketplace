@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add New Product - Seller</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <div class="seller-container">
+    <div class="seller-header">
+      <h2>Add New Product</h2>
+      <div id="sellerWelcome"></div>
+      <div class="header-actions">
+        <a href="seller-dashboard.html" class="back-btn">← Back to Dashboard</a>
+        <a href="seller-products.html" class="back-btn">View My Products</a>
+      </div>
+    </div>
+
+    <div class="add-product-container">
+      <div class="product-form-section">
+        <h3>Product Information</h3>
+        <form id="addProductForm" class="enhanced-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productName">Product Name *</label>
+              <input type="text" id="productName" placeholder="Enter product name" required />
+              <small>Choose a clear, descriptive name</small>
+            </div>
+            <div class="form-group">
+              <label for="productCategory">Category *</label>
+              <select id="productCategory" required>
+                <option value="">Select Category</option>
+                <option value="ebooks">📚 eBooks</option>
+                <option value="templates">🎨 Design Templates</option>
+                <option value="software">💻 Software Tools</option>
+                <option value="courses">🎓 Online Courses</option>
+                <option value="art">🖼️ Digital Art</option>
+                <option value="music">🎵 Music & Audio</option>
+                <option value="video">🎬 Video Content</option>
+                <option value="photography">📸 Photography</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productPrice">Price (USD) *</label>
+              <input type="number" id="productPrice" step="0.01" min="1" placeholder="0.00" required />
+              <small id="priceHelper">Minimum: $1.00</small>
+            </div>
+            <div class="form-group">
+              <label for="productTags">Tags</label>
+              <input type="text" id="productTags" placeholder="e.g., design, template, modern" />
+              <small>Separate tags with commas</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="productDescription">Description *</label>
+            <textarea id="productDescription" rows="5" placeholder="Describe your product in detail..." required></textarea>
+            <small>Include what buyers will receive and how they can use it</small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productImage">Preview Image URL</label>
+              <input type="url" id="productImage" placeholder="https://example.com/image.jpg" />
+              <small>High-quality image recommended (1200x800px)</small>
+            </div>
+            <div class="form-group">
+              <label for="productFile">Download File URL *</label>
+              <input type="url" id="productFile" placeholder="https://drive.google.com/file/d/..." required />
+              <small>
+                📁 Upload to <a href="https://drive.google.com" target="_blank">Google Drive</a>, 
+                <a href="https://dropbox.com" target="_blank">Dropbox</a>, or 
+                <a href="https://mega.nz" target="_blank">MEGA</a> and paste the direct download link
+              </small>
+              <div class="file-help">
+                <details>
+                  <summary>💡 How to get download links</summary>
+                  <ul>
+                    <li><strong>Google Drive:</strong> Right-click file → Get link → Change to "Anyone with link" → Copy link</li>
+                    <li><strong>Dropbox:</strong> Right-click file → Copy Dropbox link</li>
+                    <li><strong>MEGA:</strong> Right-click file → Get link → Copy link</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productLicense">License Type</label>
+              <select id="productLicense">
+                <option value="standard">Standard License</option>
+                <option value="extended">Extended License</option>
+                <option value="exclusive">Exclusive License</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="productDifficulty">Difficulty Level</label>
+              <select id="productDifficulty">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+                <option value="all">All Levels</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" onclick="saveDraft()" class="draft-btn">Save as Draft</button>
+            <button type="submit" class="submit-btn">Publish Product</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="preview-section">
+        <h3>Live Preview</h3>
+        <div id="productPreview" class="product-preview-card">
+          <div class="preview-image">
+            <img id="previewImg" src="https://via.placeholder.com/300x200" alt="Product Preview" />
+          </div>
+          <div class="preview-content">
+            <h4 id="previewName">Product Name</h4>
+            <p id="previewCategory">Category</p>
+            <p id="previewDescription">Product description will appear here...</p>
+            <div class="preview-price">$<span id="previewPrice">0.00</span></div>
+            <div id="previewTags" class="preview-tags"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+      <div class="modal-content success-modal">
+        <span class="close" onclick="closeSuccessModal()">&times;</span>
+        <div class="success-icon">✅</div>
+        <h3>Product Added Successfully!</h3>
+        <p id="successMessage">Your product has been published and is now available for purchase.</p>
+        <div class="modal-actions">
+          <button onclick="addAnother()" class="secondary-btn">Add Another Product</button>
+          <button onclick="viewProducts()" class="primary-btn">View My Products</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/clean-app.js"></script>
+</body>
+</html> 

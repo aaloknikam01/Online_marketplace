@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Seller Dashboard</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <div class="seller-container">
+    <div class="seller-header">
+      <h2>Seller Dashboard</h2>
+      <div id="sellerWelcome"></div>
+      <div class="header-actions">
+        <a href="../user-dashboard.html" class="back-btn">← Back to Main Dashboard</a>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <!-- Seller Statistics -->
+    <div class="stats-grid">
+      <div class="stat-card seller-stat">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <h3 id="totalProducts">0</h3>
+          <p>Total Products</p>
+        </div>
+      </div>
+      <div class="stat-card seller-stat">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <h3 id="totalEarnings">$0</h3>
+          <p>Total Earnings</p>
+        </div>
+      </div>
+      <div class="stat-card seller-stat">
+        <div class="stat-icon">🛒</div>
+        <div class="stat-info">
+          <h3 id="totalSales">0</h3>
+          <p>Total Sales</p>
+        </div>
+      </div>
+      <div class="stat-card seller-stat">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-info">
+          <h3 id="avgRating">0.0</h3>
+          <p>Average Rating</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <h3>Quick Actions</h3>
+      <div class="action-buttons">
+        <a href="seller-products.html" class="action-btn seller-action">
+          <span class="btn-icon">📦</span>
+          Manage Products
+        </a>
+        <a href="seller-add-product.html" class="action-btn seller-action">
+          <span class="btn-icon">➕</span>
+          Add New Product
+        </a>
+        <a href="seller-orders.html" class="action-btn seller-action">
+          <span class="btn-icon">📋</span>
+          View Orders
+        </a>
+        <a href="seller-analytics.html" class="action-btn seller-action">
+          <span class="btn-icon">📊</span>
+          Sales Analytics
+        </a>
+        <a href="seller-profile.html" class="action-btn seller-action">
+          <span class="btn-icon">👤</span>
+          Seller Profile
+        </a>
+        <a href="seller-payouts.html" class="action-btn seller-action">
+          <span class="btn-icon">💳</span>
+          Payouts
+        </a>
+      </div>
+    </div>
+
+    <!-- Recent Sales -->
+    <div class="recent-section">
+      <h3>Recent Sales</h3>
+      <div id="recentSales" class="sales-list">
+        <!-- Recent sales will be populated by JavaScript -->
+      </div>
+      <a href="seller-orders.html" class="view-all-link">View All Orders →</a>
+    </div>
+
+    <!-- Product Performance -->
+    <div class="performance-section">
+      <h3>Top Performing Products</h3>
+      <div id="topProducts" class="products-performance">
+        <!-- Top products will be populated by JavaScript -->
+      </div>
+      <a href="seller-analytics.html" class="view-all-link">View Detailed Analytics →</a>
+    </div>
+
+    <!-- Seller Tips -->
+    <div class="tips-section">
+      <h3>💡 Seller Tips</h3>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4>Optimize Your Titles</h4>
+          <p>Use clear, descriptive titles with relevant keywords to improve discoverability.</p>
+        </div>
+        <div class="tip-card">
+          <h4>High-Quality Images</h4>
+          <p>Upload high-resolution preview images to attract more buyers.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Detailed Descriptions</h4>
+          <p>Provide comprehensive descriptions explaining what buyers will receive.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Competitive Pricing</h4>
+          <p>Research similar products to set competitive yet profitable prices.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/clean-app.js"></script>
+</body>
+</html> 

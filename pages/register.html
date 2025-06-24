@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register - Digital Marketplace</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="landing-container">
+    <!-- Modern Header -->
+    <div class="landing-header">
+      <div>
+        <h2>🚀 Create Your Account</h2>
+        <p>Join our digital marketplace and start your journey</p>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+      </div>
+    </div>
+
+    <!-- Registration Form Section -->
+    <div class="profile-section" style="max-width: 500px; margin: 0 auto;">
+      <h3>Create Account</h3>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Create a strong password" required />
+          <small>Password should be at least 6 characters long</small>
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            🚀 Create Account
+          </button>
+        </div>
+        <div id="registerError" class="error" style="color: var(--primary-color); text-align: center; margin-top: 1rem; font-weight: 600;"></div>
+      </form>
+      
+      <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+        <p>Already have an account? <a href="login.html" style="color: var(--primary-color); font-weight: 600;">Sign in here</a></p>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="profile-section" style="max-width: 500px; margin: 2rem auto 0;">
+      <h3>✨ What You Get</h3>
+      <div class="benefits-grid" style="grid-template-columns: 1fr;">
+        <div class="benefit-item" style="flex-direction: row; text-align: left; padding: 1rem;">
+          <div class="benefit-icon" style="margin-right: 1rem; margin-bottom: 0;">🛍️</div>
+          <div>
+            <h4 style="margin: 0 0 0.25rem 0;">Browse & Buy</h4>
+            <p style="margin: 0; font-size: 0.9rem;">Access thousands of digital products</p>
+          </div>
+        </div>
+        <div class="benefit-item" style="flex-direction: row; text-align: left; padding: 1rem;">
+          <div class="benefit-icon" style="margin-right: 1rem; margin-bottom: 0;">💼</div>
+          <div>
+            <h4 style="margin: 0 0 0.25rem 0;">Become a Seller</h4>
+            <p style="margin: 0; font-size: 0.9rem;">Apply to sell your own digital products</p>
+          </div>
+        </div>
+        <div class="benefit-item" style="flex-direction: row; text-align: left; padding: 1rem;">
+          <div class="benefit-icon" style="margin-right: 1rem; margin-bottom: 0;">🔒</div>
+          <div>
+            <h4 style="margin: 0 0 0.25rem 0;">Secure & Safe</h4>
+            <p style="margin: 0; font-size: 0.9rem;">Protected transactions and downloads</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/clean-app.js"></script>
+</body>
+</html> 

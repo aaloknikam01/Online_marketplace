@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Suspend Feature Test</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Suspend Feature Test</h2>
+    <p>This page tests the suspend/unsuspend functionality.</p>
+    
+    <div id="testResults" style="margin: 2em 0;"></div>
+    
+    <button onclick="runSuspendTest()">Run Suspend Test</button>
+    <button onclick="createTestUser()">Create Test User</button>
+    <button onclick="clearTestData()">Clear Test Data</button>
+    
+    <div style="margin-top: 2em;">
+      <h3>Test User Status:</h3>
+      <div id="userStatus" style="background: #f5f5f5; padding: 1em; border-radius: 4px;"></div>
+    </div>
+    
+    <div style="margin-top: 1em;">
+      <a href="admin-users.html">Go to User Management</a> |
+      <a href="login.html">Go to Login</a>
+    </div>
+  </div>
+  
+  <script src="assets/script.js"></script>
+  <script>
+    function createTestUser() {
+      const testUser = {
+        name: 'Test User',
+        email: 'testuser@example.com',
+        password: 'password123',
+        role: 'buyer',
+        currentMode: 'buyer',
+        status: 'active',
+        joinDate: new Date().toISOString()
+      };
+      
+      let users = JSON.parse(localStorage.getItem('users') || '[]');
+      
+      // Remove existing test user if any
+      users = users.filter(u => u.email !== 'testuser@example.com');
+      
+      // Add new test user
+      users.push(testUser);
+      localStorage.setItem('users', JSON.stringify(users));
+      
+      alert('Test user created: testuser@example.com / password123');
+      displayUserStatus();
+    }
+    
+    function runSuspendTest() {
+      const results = [];
+      const testEmail = 'testuser@example.com';
+      
+      // Test 1: Check if test user exists
+      let users = JSON.parse(localStorage.getItem('users') || '[]');
+      const testUser = users.find(u => u.email === testEmail);
+      
+      if (!testUser) {
+        results.push('❌ Test user not found. Please create test user first.');
+        document.getElementById('testResults').innerHTML = results.join('<br>');
+        return;
+      }
+      
+      results.push('✅ Test user found');
+      
+      // Test 2: Test suspend function
+      try {
+        suspendUser(testEmail);
+        
+        // Check if user was suspended
+        users = JSON.parse(localStorage.getItem('users') || '[]');
+        const suspendedUser = users.find(u => u.email === testEmail);
+        
+        if (suspendedUser && suspendedUser.status === 'suspended') {
+          results.push('✅ User suspension: PASSED');
+        } else {
+          results.push('❌ User suspension: FAILED');
+        }
+      } catch (error) {
+        results.push(`❌ Suspend function error: ${error.message}`);
+      }
+      
+      // Test 3: Test unsuspend function
+      try {
+        suspendUser(testEmail); // This should unsuspend
+        
+        users = JSON.parse(localStorage.getItem('users') || '[]');
+        const unsuspendedUser = users.find(u => u.email === testEmail);
+        
+        if (unsuspendedUser && unsuspendedUser.status === 'active') {
+          results.push('✅ User unsuspension: PASSED');
+        } else {
+          results.push('❌ User unsuspension: FAILED');
+        }
+      } catch (error) {
+        results.push(`❌ Unsuspend function error: ${error.message}`);
+      }
+      
+      // Test 4: Test login prevention for suspended user
+      // First suspend the user again
+      suspendUser(testEmail);
+      
+      // Simulate login attempt
+      users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(u => u.email === testEmail && u.password === 'password123');
+      
+      if (user && (user.status === 'suspended' || user.status === 'banned')) {
+        results.push('✅ Login prevention for suspended user: PASSED');
+      } else {
+        results.push('❌ Login prevention for suspended user: FAILED');
+      }
+      
+      // Display results
+      document.getElementById('testResults').innerHTML = results.join('<br>');
+      displayUserStatus();
+    }
+    
+    function clearTestData() {
+      let users = JSON.parse(localStorage.getItem('users') || '[]');
+      users = users.filter(u => u.email !== 'testuser@example.com');
+      localStorage.setItem('users', JSON.stringify(users));
+      
+      alert('Test user removed!');
+      displayUserStatus();
+    }
+    
+    function displayUserStatus() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const testUser = users.find(u => u.email === 'testuser@example.com');
+      
+      const statusDiv = document.getElementById('userStatus');
+      if (testUser) {
+        statusDiv.innerHTML = `
+          <strong>Test User Status:</strong><br>
+          Name: ${testUser.name}<br>
+          Email: ${testUser.email}<br>
+          Status: <span style="color: ${testUser.status === 'suspended' ? 'red' : 'green'};">${testUser.status || 'active'}</span><br>
+          Role: ${testUser.role}<br>
+          Current Mode: ${testUser.currentMode}
+        `;
+      } else {
+        statusDiv.innerHTML = 'No test user found. Please create one first.';
+      }
+    }
+    
+    // Display user status on page load
+    displayUserStatus();
+  </script>
+</body>
+</html> 

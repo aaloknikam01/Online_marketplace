@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Orders & Sales - Seller</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <div class="seller-container">
+    <div class="seller-header">
+      <h2>Orders & Sales</h2>
+      <div id="sellerWelcome"></div>
+      <div class="header-actions">
+        <a href="seller-dashboard.html" class="back-btn">← Back to Dashboard</a>
+        <button onclick="exportOrders()" class="export-btn">Export Orders</button>
+      </div>
+    </div>
+
+    <!-- Sales Summary -->
+    <div class="sales-summary">
+      <div class="summary-card">
+        <h4>Today's Sales</h4>
+        <div class="summary-value" id="todaySales">$0</div>
+        <div class="summary-count" id="todayCount">0 orders</div>
+      </div>
+      <div class="summary-card">
+        <h4>This Week</h4>
+        <div class="summary-value" id="weekSales">$0</div>
+        <div class="summary-count" id="weekCount">0 orders</div>
+      </div>
+      <div class="summary-card">
+        <h4>This Month</h4>
+        <div class="summary-value" id="monthSales">$0</div>
+        <div class="summary-count" id="monthCount">0 orders</div>
+      </div>
+      <div class="summary-card">
+        <h4>All Time</h4>
+        <div class="summary-value" id="totalSales">$0</div>
+        <div class="summary-count" id="totalCount">0 orders</div>
+      </div>
+    </div>
+
+    <!-- Filters and Search -->
+    <div class="orders-controls">
+      <div class="search-group">
+        <input type="text" id="orderSearch" placeholder="Search by product name or buyer..." />
+        <select id="timeFilter">
+          <option value="all">All Time</option>
+          <option value="today">Today</option>
+          <option value="week">This Week</option>
+          <option value="month">This Month</option>
+          <option value="year">This Year</option>
+        </select>
+        <select id="productFilter">
+          <option value="">All Products</option>
+          <!-- Products will be populated by JavaScript -->
+        </select>
+      </div>
+      <div class="view-toggle">
+        <button id="listView" class="view-btn active" onclick="switchView('list')">📋 List</button>
+        <button id="cardView" class="view-btn" onclick="switchView('card')">📊 Cards</button>
+      </div>
+    </div>
+
+    <!-- Orders List View -->
+    <div id="ordersListView" class="orders-table-container">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Product</th>
+            <th>Buyer</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Commission</th>
+            <th>Your Earnings</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Orders Card View -->
+    <div id="ordersCardView" class="orders-grid" style="display: none;">
+      <!-- Order cards will be populated by JavaScript -->
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeOrderModal()">&times;</span>
+        <h3>Order Details</h3>
+        <div id="orderDetails"></div>
+        <div class="modal-actions">
+          <button onclick="downloadOrderReport()" class="secondary-btn">Download Receipt</button>
+          <button onclick="closeOrderModal()" class="primary-btn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../../assets/js/script.js"></script>
+</body>
+</html> 

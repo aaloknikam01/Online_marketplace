@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile Settings - Digital Marketplace</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="profile-container">
+    <!-- Modern Header -->
+    <div class="profile-header">
+      <div>
+        <h2>👤 Profile Settings</h2>
+        <div id="userWelcome"></div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="back-btn">← Back to Home</a>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <!-- Seller Status Section -->
+      <div class="profile-section">
+        <h3>💼 Seller Status</h3>
+        <div id="sellerStatusContent">
+          <!-- Content will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Profile Information -->
+      <div class="profile-section">
+        <h3>📝 Profile Information</h3>
+        <form id="profileForm" class="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="userName">Full Name</label>
+              <input type="text" id="userName" placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label for="userEmail">Email Address</label>
+              <input type="email" id="userEmail" readonly />
+              <small>Email cannot be changed for security reasons</small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="userPhone">Phone Number</label>
+              <input type="tel" id="userPhone" placeholder="Your phone number" />
+            </div>
+            <div class="form-group">
+              <label for="userLocation">Location</label>
+              <input type="text" id="userLocation" placeholder="City, Country" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userBio">Bio/About</label>
+            <textarea id="userBio" rows="4" placeholder="Tell others about yourself..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">💾 Save Profile</button>
+        </form>
+      </div>
+
+      <!-- Account Settings -->
+      <div class="profile-section">
+        <h3>⚙️ Account Settings</h3>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>📧 Email Notifications</h4>
+              <p>Receive updates about your account and transactions</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="emailNotifications" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>📢 Marketing Emails</h4>
+              <p>Receive promotional offers and platform updates</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="marketingEmails" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>👁️ Profile Visibility</h4>
+              <p>Make your profile visible to other users</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="profileVisibility" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Settings -->
+      <div class="profile-section">
+        <h3>🔒 Security</h3>
+        <div class="security-actions">
+          <button onclick="changePassword()" class="btn btn-secondary">
+            <span class="btn-icon">🔑</span>
+            Change Password
+          </button>
+          <button onclick="downloadData()" class="btn btn-secondary">
+            <span class="btn-icon">📥</span>
+            Download My Data
+          </button>
+          <button onclick="deleteAccount()" class="btn btn-outline" style="border-color: #e53e3e; color: #e53e3e;">
+            <span class="btn-icon">🗑️</span>
+            Delete Account
+          </button>
+        </div>
+      </div>
+
+      <!-- Account Statistics -->
+      <div class="profile-section">
+        <h3>📊 Account Overview</h3>
+        <div class="account-stats">
+          <div class="stat-item">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <h4>Member Since</h4>
+              <p id="memberSince">-</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-info">
+              <h4>Total Purchases</h4>
+              <p id="totalPurchases">0</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+              <h4>Products Listed</h4>
+              <p id="productsListed">0</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <h4>Total Earnings</h4>
+              <p id="totalEarnings">$0.00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="passwordModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🔑 Change Password</h3>
+        <span class="close" onclick="closePasswordModal()">&times;</span>
+      </div>
+      <form id="passwordForm" class="modal-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword" required placeholder="Enter your current password" />
+          </div>
+          <div class="form-group">
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" required placeholder="Enter new password" />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm New Password</label>
+            <input type="password" id="confirmPassword" required placeholder="Confirm new password" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" onclick="closePasswordModal()" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Change Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/clean-app.js"></script>
+</body>
+</html> 

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Digital Marketplace - Your Gateway to Digital Products</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="landing-container">
+    <!-- Modern Header -->
+    <div class="landing-header">
+      <div>
+        <h2>🚀 Digital Marketplace</h2>
+        <div id="userWelcome"></div>
+      </div>
+      <div class="header-actions">
+        <a href="user-profile.html" class="btn btn-secondary">
+          👤 Profile Settings
+        </a>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Sections -->
+    <div class="main-navigation">
+      <!-- Shopping Section -->
+      <div class="nav-section">
+        <h2>🛍️ Shopping</h2>
+        <p>Discover and purchase amazing digital products from talented creators worldwide</p>
+        <div class="nav-actions">
+          <a href="buyer/buyer-products.html" class="nav-btn">
+            <span class="nav-icon">🔍</span>
+            <div class="nav-content">
+              <h3>Browse Products</h3>
+              <p>Explore our marketplace</p>
+            </div>
+          </a>
+          <a href="buyer/buyer-purchases.html" class="nav-btn">
+            <span class="nav-icon">📦</span>
+            <div class="nav-content">
+              <h3>My Purchases</h3>
+              <p>View your digital library</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Selling Section -->
+      <div class="nav-section">
+        <h2>💼 Selling</h2>
+        <p>Start your digital business and earn money by selling your creative work</p>
+        <div class="nav-actions" id="sellerNavActions">
+          <!-- Content will be populated by JavaScript based on seller status -->
+        </div>
+      </div>
+
+      <!-- Account Management -->
+      <div class="nav-section">
+        <h2>⚙️ Account</h2>
+        <p>Manage your profile, settings, and account preferences</p>
+        <div class="nav-actions">
+          <a href="user-profile.html" class="nav-btn">
+            <span class="nav-icon">👤</span>
+            <div class="nav-content">
+              <h3>Profile Settings</h3>
+              <p>Update your information</p>
+            </div>
+          </a>
+          <a href="#" onclick="downloadData()" class="nav-btn">
+            <span class="nav-icon">📥</span>
+            <div class="nav-content">
+              <h3>Download Data</h3>
+              <p>Export your account data</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- Quick Stats Section -->
+    <div class="quick-stats">
+      <div class="stat-card">
+        <span class="stat-icon">🛒</span>
+        <div class="stat-number" id="totalPurchasesCount">0</div>
+        <div class="stat-label">Total Purchases</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💰</span>
+        <div class="stat-number" id="totalSpentAmount">$0</div>
+        <div class="stat-label">Total Spent</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📦</span>
+        <div class="stat-number" id="productsListedCount">0</div>
+        <div class="stat-label">Products Listed</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📈</span>
+        <div class="stat-number" id="totalEarningsAmount">$0</div>
+        <div class="stat-label">Total Earnings</div>
+      </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="profile-section">
+      <h3>📋 Recent Activity</h3>
+      <div id="recentActivityFeed">
+        <!-- Activity will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Trending Products Section -->
+    <div class="profile-section">
+      <h3>🔥 Trending Products</h3>
+      <div id="trendingProducts" class="products-grid">
+        <!-- Trending products will be populated by JavaScript -->
+      </div>
+      <div class="section-actions" style="text-align: center; margin-top: 2rem;">
+        <a href="buyer/buyer-products.html" class="btn btn-primary">View All Products</a>
+      </div>
+    </div>
+
+    <!-- Most Sold Products Section -->
+    <div class="profile-section">
+      <h3>🏆 Best Sellers</h3>
+      <div id="mostSoldProducts" class="products-grid">
+        <!-- Most sold products will be populated by JavaScript -->
+      </div>
+      <div class="section-actions" style="text-align: center; margin-top: 2rem;">
+        <a href="buyer/buyer-products.html" class="btn btn-secondary">Explore Best Sellers</a>
+      </div>
+    </div>
+
+    <!-- Products by Category -->
+    <div class="profile-section">
+      <h3>📂 Browse by Category</h3>
+      <div class="category-tabs">
+        <button class="category-tab active" onclick="showCategoryProducts('templates')">🎨 Templates</button>
+        <button class="category-tab" onclick="showCategoryProducts('courses')">🎓 Courses</button>
+        <button class="category-tab" onclick="showCategoryProducts('ebooks')">📚 eBooks</button>
+        <button class="category-tab" onclick="showCategoryProducts('art')">🎭 Digital Art</button>
+        <button class="category-tab" onclick="showCategoryProducts('music')">🎵 Music</button>
+        <button class="category-tab" onclick="showCategoryProducts('photography')">📸 Photography</button>
+      </div>
+      <div id="categoryProducts" class="products-grid">
+        <!-- Category products will be populated by JavaScript -->
+      </div>
+      <div class="section-actions" style="text-align: center; margin-top: 2rem;">
+        <a href="buyer/buyer-products.html" class="btn btn-outline">Browse All Categories</a>
+      </div>
+    </div>
+
+    <!-- Platform Features Section -->
+    <div class="profile-section">
+      <h3>✨ Why Choose Our Marketplace</h3>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">🔒</div>
+          <h4>Secure Transactions</h4>
+          <p>All payments are processed securely with industry-standard encryption</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">⚡</div>
+          <h4>Instant Downloads</h4>
+          <p>Get immediate access to your purchased digital products</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">🌍</div>
+          <h4>Global Marketplace</h4>
+          <p>Connect with creators and customers from around the world</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">💎</div>
+          <h4>Premium Quality</h4>
+          <p>Curated selection of high-quality digital products and services</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">💰</div>
+          <h4>Fair Pricing</h4>
+          <p>Competitive prices with transparent fees and no hidden costs</p>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">🎯</div>
+          <h4>Quality Assured</h4>
+          <p>All products are reviewed and verified before being listed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html> 

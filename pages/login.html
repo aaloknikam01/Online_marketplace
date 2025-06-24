@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - Digital Marketplace</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="landing-container">
+    <!-- Modern Header -->
+    <div class="landing-header">
+      <div>
+        <h2>🔐 Login to Your Account</h2>
+        <p>Welcome back! Please sign in to continue</p>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+      </div>
+    </div>
+
+    <!-- Login Form Section -->
+    <div class="profile-section" style="max-width: 500px; margin: 0 auto;">
+      <h3>Sign In</h3>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            🔐 Sign In
+          </button>
+        </div>
+        <div id="loginError" class="error" style="color: var(--primary-color); text-align: center; margin-top: 1rem; font-weight: 600;"></div>
+      </form>
+      
+      <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+        <p>Don't have an account? <a href="register.html" style="color: var(--primary-color); font-weight: 600;">Create one here</a></p>
+      </div>
+    </div>
+
+    <!-- Demo Accounts Section -->
+    <div class="profile-section" style="max-width: 500px; margin: 2rem auto 0;">
+      <h3>🎯 Demo Accounts</h3>
+      <p style="margin-bottom: 1.5rem;">Use these pre-configured accounts to test the application:</p>
+      
+      <div class="demo-accounts">
+        <div class="demo-account" style="background: var(--bg-secondary); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <h4 style="margin: 0 0 0.5rem 0; color: var(--primary-color);">👑 Admin Account</h4>
+          <p style="margin: 0; font-size: 0.9rem;"><strong>Email:</strong> admin01@marketplace.com</p>
+          <p style="margin: 0; font-size: 0.9rem;"><strong>Password:</strong> Admin@01</p>
+        </div>
+        
+        <div class="demo-account" style="background: var(--bg-secondary); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <h4 style="margin: 0 0 0.5rem 0; color: var(--primary-color);">💼 Seller Account</h4>
+          <p style="margin: 0; font-size: 0.9rem;"><strong>Email:</strong> sarah.johnson@email.com</p>
+          <p style="margin: 0; font-size: 0.9rem;"><strong>Password:</strong> seller123</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/clean-app.js"></script>
+</body>
+</html> 

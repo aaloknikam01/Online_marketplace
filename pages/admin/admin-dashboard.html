@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - Digital Marketplace</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Modern Admin Header -->
+    <div class="admin-header">
+      <div>
+        <h2>🔧 Admin Dashboard</h2>
+        <div id="adminWelcome"></div>
+      </div>
+      <div class="header-actions">
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <!-- Platform Statistics -->
+      <div class="quick-stats">
+        <div class="stat-card">
+          <span class="stat-icon">👥</span>
+          <div class="stat-number" id="totalUsers">0</div>
+          <div class="stat-label">Total Users</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">📦</span>
+          <div class="stat-number" id="totalProducts">0</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">💰</span>
+          <div class="stat-number" id="totalRevenue">$0</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🛒</span>
+          <div class="stat-number" id="totalOrders">0</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Sections -->
+      <div class="main-navigation">
+        <!-- User Management -->
+        <div class="nav-section">
+          <h2>👥 User Management</h2>
+          <p>Manage users, sellers, and account permissions</p>
+          <div class="nav-actions">
+            <a href="admin-users.html" class="nav-btn">
+              <span class="nav-icon">👤</span>
+              <div class="nav-content">
+                <h3>Manage Users</h3>
+                <p>View and edit user accounts</p>
+              </div>
+            </a>
+            <a href="admin-seller-applications.html" class="nav-btn">
+              <span class="nav-icon">📝</span>
+              <div class="nav-content">
+                <h3>Seller Applications</h3>
+                <p>Review new seller requests</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Content Management -->
+        <div class="nav-section">
+          <h2>📦 Content Management</h2>
+          <p>Oversee products, reviews, and marketplace content</p>
+          <div class="nav-actions">
+            <a href="admin-products.html" class="nav-btn">
+              <span class="nav-icon">📦</span>
+              <div class="nav-content">
+                <h3>Manage Products</h3>
+                <p>Review and moderate products</p>
+              </div>
+            </a>
+            <a href="admin-analytics.html" class="nav-btn">
+              <span class="nav-icon">📊</span>
+              <div class="nav-content">
+                <h3>Reports & Analytics</h3>
+                <p>View platform performance</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Platform Settings -->
+        <div class="nav-section">
+          <h2>⚙️ Platform Settings</h2>
+          <p>Configure platform settings and policies</p>
+          <div class="nav-actions">
+            <a href="admin-settings.html" class="nav-btn">
+              <span class="nav-icon">⚙️</span>
+              <div class="nav-content">
+                <h3>Platform Settings</h3>
+                <p>Configure system settings</p>
+              </div>
+            </a>
+            <a href="admin-support.html" class="nav-btn">
+              <span class="nav-icon">🎧</span>
+              <div class="nav-content">
+                <h3>Support Tickets</h3>
+                <p>Handle user support requests</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Section -->
+      <div class="profile-section">
+        <h3>📋 Recent Platform Activity</h3>
+        <div id="recentActivity" class="activity-feed">
+          <!-- Recent activity will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Platform Health Section -->
+      <div class="profile-section">
+        <h3>🏥 Platform Health</h3>
+        <div id="platformHealth" class="health-indicators">
+          <!-- Platform health indicators will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/clean-app.js"></script>
+</body>
+</html> 

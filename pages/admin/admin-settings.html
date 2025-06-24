@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Platform Settings - Admin</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <div class="admin-header">
+      <h2>Platform Settings</h2>
+      <div id="adminWelcome"></div>
+      <a href="admin-dashboard.html" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <!-- General Settings -->
+    <div class="report-section">
+      <h3>General Settings</h3>
+      <form id="generalSettingsForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
+          <div>
+            <label>Platform Name:</label>
+            <input type="text" id="platformName" value="Digital Marketplace" />
+          </div>
+          <div>
+            <label>Platform Email:</label>
+            <input type="email" id="platformEmail" value="admin@marketplace.com" />
+          </div>
+          <div>
+            <label>Commission Rate (%):</label>
+            <input type="number" id="commissionRate" value="10" min="0" max="50" />
+          </div>
+          <div>
+            <label>Currency:</label>
+            <select id="currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" style="margin-top: 1em;">Save General Settings</button>
+      </form>
+    </div>
+
+    <!-- User Settings -->
+    <div class="report-section">
+      <h3>User Settings</h3>
+      <form id="userSettingsForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
+          <div>
+            <label>
+              <input type="checkbox" id="allowRegistration" checked />
+              Allow New User Registration
+            </label>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="requireEmailVerification" />
+              Require Email Verification
+            </label>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="allowSellerMode" checked />
+              Allow Users to Switch to Seller Mode
+            </label>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="autoApproveProducts" checked />
+              Auto-approve New Products
+            </label>
+          </div>
+        </div>
+        <button type="submit" style="margin-top: 1em;">Save User Settings</button>
+      </form>
+    </div>
+
+    <!-- Payment Settings -->
+    <div class="report-section">
+      <h3>Payment Settings</h3>
+      <form id="paymentSettingsForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
+          <div>
+            <label>Minimum Product Price:</label>
+            <input type="number" id="minPrice" value="1" min="0" step="0.01" />
+          </div>
+          <div>
+            <label>Maximum Product Price:</label>
+            <input type="number" id="maxPrice" value="1000" min="1" step="0.01" />
+          </div>
+          <div>
+            <label>Payment Gateway:</label>
+            <select id="paymentGateway">
+              <option value="stripe">Stripe</option>
+              <option value="paypal">PayPal</option>
+              <option value="square">Square</option>
+            </select>
+          </div>
+          <div>
+            <label>Payout Schedule:</label>
+            <select id="payoutSchedule">
+              <option value="weekly">Weekly</option>
+              <option value="biweekly">Bi-weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" style="margin-top: 1em;">Save Payment Settings</button>
+      </form>
+    </div>
+
+    <!-- Content Settings -->
+    <div class="report-section">
+      <h3>Content Settings</h3>
+      <form id="contentSettingsForm">
+        <div style="display: grid; grid-template-columns: 1fr; gap: 1em;">
+          <div>
+            <label>Maximum File Size (MB):</label>
+            <input type="number" id="maxFileSize" value="100" min="1" max="1000" />
+          </div>
+          <div>
+            <label>Allowed File Types:</label>
+            <textarea id="allowedFileTypes" rows="3">pdf,doc,docx,zip,mp4,mp3,jpg,png,psd,ai,sketch</textarea>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="moderateContent" />
+              Moderate Content Before Publishing
+            </label>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="allowReviews" checked />
+              Allow Product Reviews
+            </label>
+          </div>
+        </div>
+        <button type="submit" style="margin-top: 1em;">Save Content Settings</button>
+      </form>
+    </div>
+
+    <!-- Email Settings -->
+    <div class="report-section">
+      <h3>Email Notifications</h3>
+      <form id="emailSettingsForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
+          <div>
+            <label>
+              <input type="checkbox" id="emailNewUser" checked />
+              Welcome Email for New Users
+            </label>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="emailPurchase" checked />
+              Purchase Confirmation Email
+            </label>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="emailSale" checked />
+              Sale Notification for Sellers
+            </label>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="emailWeeklyReport" />
+              Weekly Reports to Admins
+            </label>
+          </div>
+        </div>
+        <button type="submit" style="margin-top: 1em;">Save Email Settings</button>
+      </form>
+    </div>
+
+    <!-- Security Settings -->
+    <div class="report-section">
+      <h3>Security Settings</h3>
+      <form id="securitySettingsForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
+          <div>
+            <label>Password Minimum Length:</label>
+            <input type="number" id="minPasswordLength" value="6" min="4" max="20" />
+          </div>
+          <div>
+            <label>Session Timeout (minutes):</label>
+            <input type="number" id="sessionTimeout" value="60" min="15" max="480" />
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="requireStrongPassword" />
+              Require Strong Passwords
+            </label>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" id="enableTwoFactor" />
+              Enable Two-Factor Authentication
+            </label>
+          </div>
+        </div>
+        <button type="submit" style="margin-top: 1em;">Save Security Settings</button>
+      </form>
+    </div>
+  </div>
+  <script src="../../assets/js/script.js"></script>
+</body>
+</html> 

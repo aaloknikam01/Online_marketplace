@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Seller Profile - Settings</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <div class="seller-container">
+    <div class="seller-header">
+      <h2>Seller Profile</h2>
+      <div id="sellerWelcome"></div>
+      <div class="header-actions">
+        <a href="seller-dashboard.html" class="back-btn">← Back to Dashboard</a>
+        <button onclick="previewProfile()" class="preview-btn">Preview Public Profile</button>
+      </div>
+    </div>
+
+    <div class="profile-container">
+      <!-- Profile Settings -->
+      <div class="profile-section">
+        <h3>Profile Information</h3>
+        <form id="profileForm" class="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sellerName">Display Name *</label>
+              <input type="text" id="sellerName" placeholder="Your display name" required />
+            </div>
+            <div class="form-group">
+              <label for="sellerEmail">Email Address</label>
+              <input type="email" id="sellerEmail" readonly />
+              <small>Email cannot be changed</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sellerBio">Bio/Description</label>
+            <textarea id="sellerBio" rows="4" placeholder="Tell buyers about yourself and your expertise..."></textarea>
+            <small>This will be shown on your public seller profile</small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sellerWebsite">Website URL</label>
+              <input type="url" id="sellerWebsite" placeholder="https://yourwebsite.com" />
+            </div>
+            <div class="form-group">
+              <label for="sellerLocation">Location</label>
+              <input type="text" id="sellerLocation" placeholder="City, Country" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sellerAvatar">Profile Picture URL</label>
+              <input type="url" id="sellerAvatar" placeholder="https://example.com/avatar.jpg" />
+            </div>
+            <div class="form-group">
+              <label for="sellerSpecialty">Specialty/Category</label>
+              <select id="sellerSpecialty">
+                <option value="">Select your main specialty</option>
+                <option value="ebooks">📚 eBooks & Writing</option>
+                <option value="templates">🎨 Design Templates</option>
+                <option value="software">💻 Software & Tools</option>
+                <option value="courses">🎓 Online Courses</option>
+                <option value="art">🖼️ Digital Art</option>
+                <option value="music">🎵 Music & Audio</option>
+                <option value="video">🎬 Video Content</option>
+                <option value="photography">📸 Photography</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="save-btn">Save Profile</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Social Media Links -->
+      <div class="profile-section">
+        <h3>Social Media & Links</h3>
+        <form id="socialForm" class="social-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="twitterUrl">Twitter/X</label>
+              <input type="url" id="twitterUrl" placeholder="https://twitter.com/username" />
+            </div>
+            <div class="form-group">
+              <label for="linkedinUrl">LinkedIn</label>
+              <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/username" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="instagramUrl">Instagram</label>
+              <input type="url" id="instagramUrl" placeholder="https://instagram.com/username" />
+            </div>
+            <div class="form-group">
+              <label for="portfolioUrl">Portfolio</label>
+              <input type="url" id="portfolioUrl" placeholder="https://yourportfolio.com" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="save-btn">Save Social Links</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Seller Preferences -->
+      <div class="profile-section">
+        <h3>Seller Preferences</h3>
+        <form id="preferencesForm" class="preferences-form">
+          <div class="preference-group">
+            <h4>Notifications</h4>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="emailSales" checked />
+                <span class="checkmark"></span>
+                Email me when I make a sale
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="emailReviews" checked />
+                <span class="checkmark"></span>
+                Email me when I receive a review
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="emailPromotions" />
+                <span class="checkmark"></span>
+                Send me promotional opportunities
+              </label>
+            </div>
+          </div>
+
+          <div class="preference-group">
+            <h4>Privacy Settings</h4>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="showEarnings" />
+                <span class="checkmark"></span>
+                Show total earnings on public profile
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="showSalesCount" checked />
+                <span class="checkmark"></span>
+                Show total sales count on public profile
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="allowMessages" checked />
+                <span class="checkmark"></span>
+                Allow buyers to message me
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="save-btn">Save Preferences</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Payout Information -->
+      <div class="profile-section">
+        <h3>Payout Information</h3>
+        <form id="payoutForm" class="payout-form">
+          <div class="form-group">
+            <label for="payoutMethod">Payout Method</label>
+            <select id="payoutMethod">
+              <option value="paypal">PayPal</option>
+              <option value="stripe">Stripe</option>
+              <option value="bank">Bank Transfer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="payoutEmail">Payout Email/Account</label>
+            <input type="email" id="payoutEmail" placeholder="payout@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="taxId">Tax ID (Optional)</label>
+            <input type="text" id="taxId" placeholder="Tax identification number" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="save-btn">Save Payout Info</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile Preview Modal -->
+    <div id="profilePreviewModal" class="modal">
+      <div class="modal-content large-modal">
+        <span class="close" onclick="closeProfilePreview()">&times;</span>
+        <h3>Public Profile Preview</h3>
+        <div id="profilePreviewContent" class="profile-preview">
+          <!-- Profile preview will be populated by JavaScript -->
+        </div>
+        <div class="modal-actions">
+          <button onclick="closeProfilePreview()" class="primary-btn">Close Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../../assets/js/script.js"></script>
+</body>
+</html> 

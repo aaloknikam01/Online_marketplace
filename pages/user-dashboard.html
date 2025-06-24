@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Dashboard</h2>
+    <div id="userWelcome"></div>
+    
+    <!-- Role Switch Section -->
+    <div class="role-switch" id="roleSwitch">
+      <h3>Account Type</h3>
+      <div class="role-buttons">
+        <button id="buyerModeBtn" class="role-btn">Buyer Mode</button>
+        <button id="sellerModeBtn" class="role-btn">Seller Mode</button>
+      </div>
+    </div>
+
+    <!-- Buyer Options -->
+    <div id="buyerOptions" class="role-options">
+      <h3>Buyer Options</h3>
+      <ul>
+        <li><a href="buyer-products.html">Browse Products</a></li>
+        <li><a href="buyer-purchases.html">My Purchases</a></li>
+        <li><a href="#">Wishlist</a></li>
+      </ul>
+    </div>
+
+    <!-- Seller Options -->
+    <div id="sellerOptions" class="role-options">
+      <h3>Seller Options</h3>
+      <ul>
+        <li><a href="seller-products.html">My Products</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">Analytics</a></li>
+      </ul>
+    </div>
+
+    <div class="nav">
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/clean-app.js"></script>
+</body>
+</html> 
