@@ -1,145 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>My Purchases - Digital Marketplace</title>
-  <link rel="stylesheet" href="../../assets/css/style.css" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Purchases - DigiHub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a6fd8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --error: #f87171;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --border: #e5e7eb;
+            --border-light: #f3f4f6;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            font-size: 14px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+        .header { background: var(--bg-primary); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        .nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+        .logo { font-size: 1.75rem; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 500; font-size: 0.9rem; transition: all 0.3s; position: relative; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-actions { display: flex; gap: 1rem; align-items: center; }
+        .search-bar { position: relative; width: 300px; }
+        .search-input { width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid var(--border); border-radius: var(--radius-lg); font-size: 0.9rem; background: var(--bg-secondary); transition: all 0.3s; }
+        .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgb(102 126 234 / 0.1); background: var(--bg-primary); }
+        .search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
+        .cart-icon { position: relative; font-size: 1.1rem; color: var(--text-secondary); text-decoration: none; padding: 0.5rem; border-radius: var(--radius-md); transition: all 0.3s; }
+        .cart-icon:hover { background: var(--bg-secondary); color: var(--primary); }
+        .cart-badge { position: absolute; top: 0; right: 0; background: var(--error); color: white; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600; }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: var(--radius-md); font-weight: 500; text-decoration: none; transition: all 0.3s; cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .btn-secondary { background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--bg-secondary); border-color: var(--primary); }
+        .btn-small { padding: 0.5rem 1rem; font-size: 0.8rem; }
+            .main-content { display: block; padding: 2rem 0; flex: 1; min-height: calc(100vh - 80px); }
+        .purchases-container { background: var(--bg-primary); border-radius: var(--radius-xl); padding: 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); height: 100%; overflow-y: auto; }
+        .purchases-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light); }
+        .purchases-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
+        .purchases-count { color: var(--text-secondary); font-size: 0.9rem; }
+        .purchases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .purchase-card { background: var(--bg-primary); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: all 0.3s; position: relative; }
+        .purchase-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+        .purchase-image { width: 100%; height: 180px; object-fit: cover; transition: transform 0.3s; }
+        .purchase-card:hover .purchase-image { transform: scale(1.05); }
+        .purchase-content { padding: 1.25rem; }
+        .purchase-category { color: var(--primary); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
+        .purchase-title { font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .purchase-description { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .purchase-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .purchase-price { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+        .purchase-date { font-size: 0.9rem; color: var(--text-muted); }
+        .purchase-actions { display: flex; gap: 0.5rem; }
+        .purchase-actions .btn { flex: 1; justify-content: center; }
+        .empty-state { text-align: center; padding: 4rem 2rem; color: var(--text-secondary); }
+        .empty-icon { font-size: 4rem; margin-bottom: 1rem; opacity: 0.5; }
+        .empty-state h3 { margin-bottom: 0.5rem; color: var(--text-primary); font-size: 1.5rem; }
+        .empty-state p { font-size: 1rem; max-width: 400px; margin: 0 auto; }
+        @media (max-width: 1024px) { .main-content { min-height: calc(100vh - 120px); } .purchases-container { height: auto; } }
+        @media (max-width: 768px) { .nav { flex-direction: column; gap: 1rem; } .nav-links { gap: 1rem; } .search-bar { width: 100%; max-width: 300px; } .purchases-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; } .purchases-header { flex-direction: column; gap: 1rem; align-items: flex-start; } }
+        @media (max-width: 480px) { .purchases-grid { grid-template-columns: 1fr; } .purchase-actions { flex-direction: column; } }
+    </style>
 </head>
 <body>
-  <div class="landing-container">
-    <!-- Modern Header -->
-    <div class="landing-header">
-      <div>
-        <h2>📦 My Purchases</h2>
-        <div id="buyerWelcome">Your digital library and downloads</div>
-      </div>
-      <div class="header-actions">
-        <a href="buyer-products.html" class="btn btn-secondary">🛍️ Browse More</a>
-        <a href="../index.html" class="btn btn-secondary">🏠 Home</a>
-        <button onclick="logout()" class="logout-btn">Logout</button>
-      </div>
-    </div>
-
-    <!-- Quick Stats Section -->
-    <div class="quick-stats">
-      <div class="stat-card">
-        <span class="stat-icon">📦</span>
-        <div class="stat-number" id="totalPurchasesCount">0</div>
-        <div class="stat-label">Total Purchases</div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-icon">💰</span>
-        <div class="stat-number" id="totalSpentAmount">$0</div>
-        <div class="stat-label">Total Spent</div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-icon">📥</span>
-        <div class="stat-number" id="totalDownloadsCount">0</div>
-        <div class="stat-label">Downloads</div>
-      </div>
-      <div class="stat-card">
-        <span class="stat-icon">⭐</span>
-        <div class="stat-number" id="averageRating">0.0</div>
-        <div class="stat-label">Avg Rating</div>
-      </div>
-    </div>
-
-    <!-- Filter Section -->
-    <div class="filter-section">
-      <div class="filter-group">
-        <label for="purchaseSearch">Search Purchases</label>
-        <input type="text" id="purchaseSearch" placeholder="Search by product name..." />
-      </div>
-      <div class="filter-group">
-        <label for="categoryFilter">Category</label>
-        <select id="categoryFilter">
-          <option value="">All Categories</option>
-          <option value="ebooks">📚 eBooks</option>
-          <option value="templates">🎨 Templates</option>
-          <option value="software">💻 Software</option>
-          <option value="courses">🎓 Courses</option>
-          <option value="art">🎭 Digital Art</option>
-          <option value="music">🎵 Music</option>
-          <option value="video">🎬 Video</option>
-          <option value="photography">📸 Photography</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label for="sortBy">Sort By</label>
-        <select id="sortBy">
-          <option value="date_desc">Newest First</option>
-          <option value="date_asc">Oldest First</option>
-          <option value="price_desc">Price: High to Low</option>
-          <option value="price_asc">Price: Low to High</option>
-          <option value="name_asc">Name: A to Z</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Purchases List Section -->
-    <div class="profile-section">
-      <div class="section-header">
-        <h3>📦 Your Digital Library</h3>
-        <div class="section-actions">
-          <button onclick="refreshPurchases()" class="refresh-btn">🔄 Refresh</button>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="../index.html" class="logo">DigiHub</a>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Browse</a></li>
+                    <li><a href="buyer-wishlist.html">Wishlist</a></li>
+                    <li><a href="buyer-purchases.html" class="active">Purchases</a></li>
+                    <li><a href="../user-profile.html">Profile</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search purchases..." id="searchInput">
+                </div>
+                    <a href="shopping-cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                    <a href="../user-profile.html#seller" class="btn btn-primary btn-small">
+                        <i class="fas fa-store"></i>
+                        Become a Seller
+                    </a>
+                    
+                    <a href="../admin/admin-dashboard.html" class="btn btn-warning btn-small">
+                        <i class="fas fa-shield-alt"></i>
+                        Admin
+                    </a>
+                    
+                    <a href="../index.html" class="btn btn-secondary btn-small">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
         </div>
-      </div>
-      
-      <!-- Loading State -->
-      <div id="loadingState" class="loading-state" style="display: none;">
-        <div class="loading-spinner"></div>
-        <p>Loading your purchases...</p>
-      </div>
+    </nav>
+        </div>
+    </header>
+      <main class="container" style="flex: 1; display: flex; flex-direction: column;">
+    <div class="main-content">
+      <!-- Purchases Container -->
+      <section class="purchases-container">
+                <div class="purchases-header">
+                    <div>
+                        <h1 class="purchases-title">My Purchases</h1>
+                        <p class="purchases-count" id="purchasesCount">0 items</p>
+                    </div>
+                    <a href="../index.html" class="btn btn-primary btn-small">
+                        <i class="fas fa-plus"></i>
+                        Continue Shopping
+                    </a>
+                    </div>
+                <div id="purchasesGrid" class="purchases-grid">
+                    <!-- Purchases will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        let purchases = JSON.parse(localStorage.getItem('purchases')) || [];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-      <!-- Empty State -->
-      <div id="emptyState" class="empty-state" style="display: none;">
-        <div class="empty-icon">🛒</div>
-        <h3>No Purchases Yet</h3>
-        <p>You haven't purchased any digital products yet. Start exploring our marketplace!</p>
-        <a href="buyer-products.html" class="btn btn-primary">Browse Products</a>
-      </div>
+        // Sample purchase data for demo
+        const samplePurchases = [
+            {
+                id: "ORD-001",
+                date: "2024-01-15",
+                status: "completed",
+                items: [
+                    {
+                        id: 1,
+                        title: "Music Loops Bundle",
+                        price: 29.99,
+                        image: "../../assets/images/music.jpeg",
+                        category: "music"
+                    }
+                ],
+                total: 29.99,
+                tax: 3.00,
+                grandTotal: 32.99
+            },
+            {
+                id: "ORD-002",
+                date: "2024-01-10",
+                status: "completed",
+                items: [
+                    {
+                        id: 2,
+                        title: "Digital Marketing EBook",
+                        price: 19.99,
+                        image: "../../assets/images/books.jpeg",
+                        category: "ebooks"
+                    },
+                    {
+                        id: 3,
+                        title: "Premium Photo Pack",
+                        price: 14.99,
+                        image: "../../assets/images/photo.jpeg",
+                        category: "photography"
+                    }
+                ],
+                total: 34.98,
+                tax: 3.50,
+                grandTotal: 38.48
+            }
+        ];
 
-      <!-- Purchases Grid -->
-      <div id="purchasesList" class="products-grid">
-        <!-- Purchases will be populated by JavaScript -->
-      </div>
-    </div>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load sample data if no purchases exist
+            if (purchases.length === 0) {
+                purchases = samplePurchases;
+                localStorage.setItem('purchases', JSON.stringify(purchases));
+            }
+            
+            displayPurchases();
+            updateStats();
+            updateCartBadge();
+        });
 
-    <!-- Recent Downloads Section -->
-    <div class="profile-section">
-      <h3>📥 Recent Downloads</h3>
-      <div id="recentDownloads">
-        <!-- Recent downloads will be populated by JavaScript -->
-      </div>
-    </div>
-  </div>
+        // Display purchases
+        function displayPurchases() {
+            const grid = document.getElementById('purchasesGrid');
+            
+            if (purchases.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3>No purchases yet</h3>
+                        <p>Start shopping to see your purchase history here!</p>
+                        <a href="../index.html" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i> Start Shopping
+                        </a>
+                    </div>
+                `;
+                return;
+            }
 
-  <script src="../../assets/js/api.js"></script>
-  <script src="../../assets/js/clean-app.js"></script>
-  <script>
-    // Override login redirect for buyer pages
-    const originalLocation = window.location;
-    Object.defineProperty(window, 'location', {
-      value: {
-        ...originalLocation,
-        set href(url) {
-          if (url === 'login.html') {
-            originalLocation.href = '../login.html';
-          } else if (url === 'index.html') {
-            originalLocation.href = '../index.html';
-          } else if (url === 'admin-dashboard.html') {
-            originalLocation.href = '../admin-dashboard.html';
-          } else {
-            originalLocation.href = url;
-          }
-        },
-        get href() {
-          return originalLocation.href;
+            grid.innerHTML = purchases.map(purchase => `
+                <div class="purchase-card">
+                    <div class="purchase-header">
+                        <div class="purchase-info">
+                            <div>
+                                <div class="purchase-id">Order ${purchase.id}</div>
+                                <div class="purchase-date">${formatDate(purchase.date)}</div>
+                            </div>
+                            <div class="purchase-status status-${purchase.status}">
+                                ${purchase.status.charAt(0).toUpperCase() + purchase.status.slice(1)}
+                            </div>
+                            </div>
+                        </div>
+                        
+                    <div class="purchase-items">
+                        ${purchase.items.map(item => `
+                            <div class="purchase-item">
+                                <img src="${item.image}" alt="${item.title}" class="item-image">
+                                <div class="item-details">
+                                    <h4>${item.title}</h4>
+                                    <p>${item.category}</p>
+                                </div>
+                                <div class="item-price">$${item.price}</div>
+                                </div>
+                        `).join('')}
+                            </div>
+                            
+                    <div class="purchase-total">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span>$${purchase.total.toFixed(2)}</span>
+                                </div>
+                        <div class="total-row">
+                            <span>Tax:</span>
+                            <span>$${purchase.tax.toFixed(2)}</span>
+                                    </div>
+                        <div class="total-row">
+                            <span>Total:</span>
+                            <span>$${purchase.grandTotal.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        
+                    <div class="purchase-actions">
+                        <button class="btn btn-success btn-small" onclick="downloadFiles('${purchase.id}')">
+                            <i class="fas fa-download"></i> Download Files
+                                </button>
+                        <button class="btn btn-secondary btn-small" onclick="viewOrderDetails('${purchase.id}')">
+                            <i class="fas fa-eye"></i> View Details
+                                </button>
+                        <button class="btn btn-secondary btn-small" onclick="reorderItems('${purchase.id}')">
+                            <i class="fas fa-redo"></i> Reorder
+                            </button>
+                        </div>
+                                </div>
+            `).join('');
         }
-      },
-      configurable: true
-    });
-  </script>
+
+        // Update statistics
+        function updateStats() {
+            const totalOrders = purchases.length;
+            const totalSpent = purchases.reduce((sum, purchase) => sum + purchase.grandTotal, 0);
+            const totalDownloads = purchases.reduce((sum, purchase) => sum + purchase.items.length, 0);
+
+            document.getElementById('purchasesCount').textContent = `${totalOrders} items`;
+            document.getElementById('totalSpent').textContent = `$${totalSpent.toFixed(2)}`;
+            document.getElementById('totalDownloads').textContent = totalDownloads;
+        }
+
+        // Update cart badge
+        function updateCartBadge() {
+            const badge = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+            badge.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Download files
+        function downloadFiles(orderId) {
+            showNotification('Download started! Check your downloads folder.');
+        }
+
+        // View order details
+        function viewOrderDetails(orderId) {
+            showNotification('Order details opened in new window.');
+        }
+
+        // Reorder items
+        function reorderItems(orderId) {
+            const purchase = purchases.find(p => p.id === orderId);
+            if (purchase) {
+                // Add all items from this order to cart
+                purchase.items.forEach(item => {
+                    const existingItem = cart.find(cartItem => cartItem.id === item.id);
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({
+                            id: item.id,
+                            title: item.title,
+                            price: item.price,
+                            image: item.image,
+                            quantity: 1
+                        });
+                    }
+                });
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartBadge();
+                showNotification('Items added to cart for reorder!');
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span style="margin-left: 0.5rem;">${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+    </script>
 </body>
-</html> 
+</html>

@@ -1,87 +1,1018 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Product Management - Admin</title>
-  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management - Admin Dashboard</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-dark: #5a6fd8;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --bg-tertiary: #f3f4f6;
+      --border: #e5e7eb;
+      --border-light: #f3f4f6;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+      font-size: 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+      width: 100%;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--primary);
+    }
+
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #22c55e;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: white;
+    }
+
+    .btn-warning:hover {
+      background: #f59e0b;
+    }
+
+    /* Main Content */
+    .main-content {
+      display: flex;
+      flex: 1;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-menu {
+      list-style: none;
+    }
+
+    .nav-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      text-decoration: none;
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-secondary);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .nav-link i {
+      width: 1.2rem;
+      text-align: center;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .content-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .content-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Search and Filters */
+    .search-filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-bar {
+      flex: 1;
+      min-width: 300px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      background: var(--bg-primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgb(102 126 234 / 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-label {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .filter-select {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 3rem;
+    }
+
+    .product-content {
+      padding: 1.5rem;
+    }
+
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-category {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .product-status {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-approved {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-rejected {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .product-description {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .meta-item {
+      text-align: center;
+    }
+
+    .meta-value {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .meta-label {
+      color: var(--text-secondary);
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .product-seller {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-icon {
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .btn-icon.view {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-icon.view:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-icon.approve {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-icon.approve:hover {
+      background: #22c55e;
+    }
+
+    .btn-icon.reject {
+      background: var(--error);
+      color: white;
+    }
+
+    .btn-icon.reject:hover {
+      background: #dc2626;
+    }
+
+    .btn-icon.edit {
+      background: var(--warning);
+      color: white;
+    }
+
+    .btn-icon.edit:hover {
+      background: #f59e0b;
+    }
+
+    .btn-icon.delete {
+      background: var(--error);
+      color: white;
+    }
+
+    .btn-icon.delete:hover {
+      background: #dc2626;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .page-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .page-btn:hover {
+      background: var(--bg-secondary);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main-content {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .search-filters {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .search-bar {
+        min-width: auto;
+      }
+      
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="admin-container">
-    <div class="admin-header">
-      <h2>Product Management</h2>
-      <div id="adminWelcome"></div>
-      <a href="admin-dashboard.html" class="back-btn">← Back to Dashboard</a>
-    </div>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="../index.html" class="logo">DigiHub Admin</a>
+        
+        <ul class="nav-links">
+          <li><a href="../index.html">View Site</a></li>
+          <li><a href="admin-users.html">Users</a></li>
+          <li><a href="admin-products.html">Products</a></li>
+          <li><a href="admin-settings.html">Settings</a></li>
+        </ul>
 
-    <!-- Product Statistics -->
-    <div class="user-stats">
-      <div class="stat-item">
-        <span class="stat-label">Total Products:</span>
-        <span id="productCount" class="stat-value">0</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-label">eBooks:</span>
-        <span id="ebookCount" class="stat-value">0</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-label">Templates:</span>
-        <span id="templateCount" class="stat-value">0</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-label">Software:</span>
-        <span id="softwareCount" class="stat-value">0</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-label">Courses:</span>
-        <span id="courseCount" class="stat-value">0</span>
-      </div>
-    </div>
-
-    <!-- Search and Filter -->
-    <div class="user-controls">
-      <input type="text" id="productSearch" placeholder="Search products by name or seller..." />
-      <select id="categoryFilter">
-        <option value="">All Categories</option>
-        <option value="ebooks">eBooks</option>
-        <option value="templates">Design Templates</option>
-        <option value="software">Software Tools</option>
-        <option value="courses">Online Courses</option>
-        <option value="art">Digital Art</option>
-      </select>
-      <button onclick="exportProducts()" class="export-btn">Export Products</button>
-    </div>
-
-    <!-- Products Table -->
-    <div class="users-table-container">
-      <table class="users-table">
-        <thead>
-          <tr>
-            <th>Product Name</th>
-            <th>Seller</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Date Added</th>
-            <th>Sales</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="productsTableBody">
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Product View Modal -->
-    <div id="productModal" class="modal">
-      <div class="modal-content">
-        <span class="close" onclick="closeProductModal()">&times;</span>
-        <h3>Product Details</h3>
-        <div id="productDetails"></div>
-        <div class="modal-actions">
-          <button type="button" onclick="closeProductModal()">Close</button>
+        <div class="nav-actions">
+          <a href="../index.html" class="btn btn-secondary btn-small">
+            <i class="fas fa-home"></i>
+            View Site
+          </a>
         </div>
-      </div>
+      </nav>
     </div>
-  </div>
-  <script src="../../assets/js/script.js"></script>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h3 class="sidebar-title">
+          <i class="fas fa-shield-alt"></i>
+          Admin Panel
+        </h3>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="fas fa-chart-line"></i>
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-users.html" class="nav-link">
+              <i class="fas fa-users"></i>
+              User Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-products.html" class="nav-link active">
+              <i class="fas fa-box"></i>
+              Product Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-seller-applications.html" class="nav-link">
+              <i class="fas fa-store"></i>
+              Seller Applications
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-orders.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i>
+              Orders
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-analytics.html" class="nav-link">
+              <i class="fas fa-chart-bar"></i>
+              Analytics
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-settings.html" class="nav-link">
+              <i class="fas fa-cog"></i>
+              System Settings
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Content Area -->
+      <section class="content-area">
+        <div class="content-header">
+          <div>
+            <h1 class="content-title">Product Management</h1>
+            <p class="content-subtitle">Review, approve, and manage all products on the platform</p>
+          </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="search-filters">
+          <div class="search-bar">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search products by title, seller, or category..." id="searchInput">
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">Status:</label>
+            <select class="filter-select" id="statusFilter">
+              <option value="">All Status</option>
+              <option value="approved">Approved</option>
+              <option value="pending">Pending</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">Category:</label>
+            <select class="filter-select" id="categoryFilter">
+              <option value="">All Categories</option>
+              <option value="music">Music & Audio</option>
+              <option value="ebooks">eBooks & Courses</option>
+              <option value="templates">Templates</option>
+              <option value="graphics">Graphics & Design</option>
+              <option value="photography">Photography</option>
+              <option value="software">Software</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Products will be loaded here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+          <!-- Pagination will be generated here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Sample product data
+    let products = [
+      {
+        id: 1,
+        title: "Professional Music Loops Bundle",
+        description: "50 high-quality royalty-free music loops perfect for videos, podcasts, and presentations. Includes multiple genres and moods.",
+        category: "music",
+        price: 29.99,
+        seller: "AudioMaster",
+        status: "approved",
+        sales: 1250,
+        rating: 4.8,
+        revenue: 37487.50,
+        image: "../assets/images/music.jpeg"
+      },
+      {
+        id: 2,
+        title: "Digital Marketing Mastery Course",
+        description: "Complete guide to digital marketing with proven strategies for social media, SEO, email marketing, and growth hacking.",
+        category: "ebooks",
+        price: 19.99,
+        seller: "MarketingPro",
+        status: "approved",
+        sales: 890,
+        rating: 4.9,
+        revenue: 17791.10,
+        image: "../assets/images/books.jpeg"
+      },
+      {
+        id: 3,
+        title: "Premium Stock Photo Collection",
+        description: "Stunning high-resolution stock images for commercial use. Perfect for websites, social media, and marketing campaigns.",
+        category: "photography",
+        price: 14.99,
+        seller: "PhotoStudio",
+        status: "pending",
+        sales: 0,
+        rating: 0,
+        revenue: 0,
+        image: "../assets/images/photo.jpeg"
+      },
+      {
+        id: 4,
+        title: "Website Template Pack",
+        description: "Modern responsive website templates for various industries. Includes HTML, CSS, and JavaScript files.",
+        category: "templates",
+        price: 24.99,
+        seller: "WebDesigner",
+        status: "pending",
+        sales: 0,
+        rating: 0,
+        revenue: 0,
+        image: "../assets/images/books.jpeg"
+      },
+      {
+        id: 5,
+        title: "Logo Design Kit",
+        description: "Professional logo design templates and resources. Includes vector files and source materials.",
+        category: "graphics",
+        price: 9.99,
+        seller: "DesignStudio",
+        status: "rejected",
+        sales: 0,
+        rating: 0,
+        revenue: 0,
+        image: "../assets/images/photo.jpeg"
+      },
+      {
+        id: 6,
+        title: "Productivity Software Suite",
+        description: "Complete productivity software package including task management, time tracking, and project planning tools.",
+        category: "software",
+        price: 49.99,
+        seller: "TechSolutions",
+        status: "approved",
+        sales: 320,
+        rating: 4.7,
+        revenue: 15996.80,
+        image: "../assets/images/books.jpeg"
+      }
+    ];
+
+    let currentPage = 1;
+    const productsPerPage = 6;
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadProducts();
+      setupFilters();
+    });
+
+    function loadProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+
+      const filteredProducts = filterProducts();
+      const startIndex = (currentPage - 1) * productsPerPage;
+      const endIndex = startIndex + productsPerPage;
+      const paginatedProducts = filteredProducts.slice(startIndex, endIndex);
+
+      paginatedProducts.forEach(product => {
+        const card = createProductCard(product);
+        grid.appendChild(card);
+      });
+
+      updatePagination(filteredProducts.length);
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      
+      const statusClass = `status-${product.status}`;
+      
+      card.innerHTML = `
+        <div class="product-image">
+          <i class="fas fa-image"></i>
+        </div>
+        <div class="product-content">
+          <div class="product-header">
+            <div>
+              <div class="product-title">${product.title}</div>
+              <div class="product-category">${product.category}</div>
+            </div>
+            <span class="product-status ${statusClass}">${product.status}</span>
+          </div>
+          
+          <div class="product-description">${product.description}</div>
+          
+          <div class="product-meta">
+            <div class="meta-item">
+              <div class="meta-value">${product.sales}</div>
+              <div class="meta-label">Sales</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-value">${product.rating}</div>
+              <div class="meta-label">Rating</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-value">$${product.revenue.toLocaleString()}</div>
+              <div class="meta-label">Revenue</div>
+            </div>
+          </div>
+          
+          <div class="product-price">$${product.price}</div>
+          <div class="product-seller">by ${product.seller}</div>
+          
+          <div class="product-actions">
+            <button class="btn-icon view" onclick="viewProduct(${product.id})" title="View">
+              <i class="fas fa-eye"></i>
+            </button>
+            ${product.status === 'pending' ? `
+              <button class="btn-icon approve" onclick="approveProduct(${product.id})" title="Approve">
+                <i class="fas fa-check"></i>
+              </button>
+              <button class="btn-icon reject" onclick="rejectProduct(${product.id})" title="Reject">
+                <i class="fas fa-times"></i>
+              </button>
+            ` : ''}
+            <button class="btn-icon edit" onclick="editProduct(${product.id})" title="Edit">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn-icon delete" onclick="deleteProduct(${product.id})" title="Delete">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      
+      return card;
+    }
+
+    function filterProducts() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+      const categoryFilter = document.getElementById('categoryFilter').value;
+
+      return products.filter(product => {
+        const matchesSearch = product.title.toLowerCase().includes(searchTerm) || 
+                            product.seller.toLowerCase().includes(searchTerm) ||
+                            product.category.toLowerCase().includes(searchTerm);
+        const matchesStatus = !statusFilter || product.status === statusFilter;
+        const matchesCategory = !categoryFilter || product.category === categoryFilter;
+
+        return matchesSearch && matchesStatus && matchesCategory;
+      });
+    }
+
+    function setupFilters() {
+      document.getElementById('searchInput').addEventListener('input', function() {
+        currentPage = 1;
+        loadProducts();
+      });
+
+      document.getElementById('statusFilter').addEventListener('change', function() {
+        currentPage = 1;
+        loadProducts();
+      });
+
+      document.getElementById('categoryFilter').addEventListener('change', function() {
+        currentPage = 1;
+        loadProducts();
+      });
+    }
+
+    function updatePagination(totalProducts) {
+      const totalPages = Math.ceil(totalProducts / productsPerPage);
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+
+      if (totalPages <= 1) return;
+
+      // Previous button
+      if (currentPage > 1) {
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'page-btn';
+        prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+        prevBtn.onclick = () => {
+          currentPage--;
+          loadProducts();
+        };
+        pagination.appendChild(prevBtn);
+      }
+
+      // Page numbers
+      for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+        pageBtn.textContent = i;
+        pageBtn.onclick = () => {
+          currentPage = i;
+          loadProducts();
+        };
+        pagination.appendChild(pageBtn);
+      }
+
+      // Next button
+      if (currentPage < totalPages) {
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'page-btn';
+        nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+        nextBtn.onclick = () => {
+          currentPage++;
+          loadProducts();
+        };
+        pagination.appendChild(nextBtn);
+      }
+    }
+
+    function viewProduct(id) {
+      const product = products.find(p => p.id === id);
+      console.log('Viewing product:', product);
+      alert(`Viewing product: ${product.title}\nSeller: ${product.seller}\nStatus: ${product.status}\nPrice: $${product.price}`);
+    }
+
+    function approveProduct(id) {
+      const product = products.find(p => p.id === id);
+      
+      if (confirm(`Are you sure you want to approve "${product.title}"?`)) {
+        product.status = 'approved';
+        loadProducts();
+        console.log(`Product "${product.title}" approved`);
+      }
+    }
+
+    function rejectProduct(id) {
+      const product = products.find(p => p.id === id);
+      
+      if (confirm(`Are you sure you want to reject "${product.title}"?`)) {
+        product.status = 'rejected';
+        loadProducts();
+        console.log(`Product "${product.title}" rejected`);
+      }
+    }
+
+    function editProduct(id) {
+      const product = products.find(p => p.id === id);
+      console.log('Editing product:', product);
+      alert(`Editing product: ${product.title}`);
+    }
+
+    function deleteProduct(id) {
+      const product = products.find(p => p.id === id);
+      
+      if (confirm(`Are you sure you want to permanently delete "${product.title}"? This action cannot be undone.`)) {
+        products = products.filter(p => p.id !== id);
+        loadProducts();
+        console.log(`Product "${product.title}" deleted`);
+      }
+    }
+  </script>
 </body>
 </html> 

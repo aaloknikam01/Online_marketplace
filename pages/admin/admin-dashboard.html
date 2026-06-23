@@ -1,137 +1,1044 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Admin Dashboard - Digital Marketplace</title>
-  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - DigiHub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-dark: #5a6fd8;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --bg-tertiary: #f3f4f6;
+      --border: #e5e7eb;
+      --border-light: #f3f4f6;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+      font-size: 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+      width: 100%;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--primary);
+    }
+
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #22c55e;
+    }
+
+    /* Main Content */
+    .main-content {
+      display: flex;
+      flex: 1;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-menu {
+      list-style: none;
+    }
+
+    .nav-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      text-decoration: none;
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-secondary);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .nav-link i {
+      width: 1.2rem;
+      text-align: center;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .content-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .content-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .stat-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .stat-icon.users {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .stat-icon.products {
+      background: linear-gradient(135deg, var(--success), #22c55e);
+    }
+
+    .stat-icon.sales {
+      background: linear-gradient(135deg, var(--warning), #f59e0b);
+    }
+
+    .stat-icon.revenue {
+      background: linear-gradient(135deg, var(--accent), #ec4899);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .stat-change {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .stat-change.positive {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .stat-change.negative {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    /* Recent Activity */
+    .activity-section {
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .activity-list {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-item:hover {
+      background: var(--bg-primary);
+    }
+
+    .activity-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: white;
+    }
+
+    .activity-icon.user {
+      background: var(--primary);
+    }
+
+    .activity-icon.product {
+      background: var(--success);
+    }
+
+    .activity-icon.sale {
+      background: var(--warning);
+    }
+
+    .activity-icon.system {
+      background: var(--accent);
+    }
+
+    .activity-content {
+      flex: 1;
+    }
+
+    .activity-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .activity-time {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .activity-amount {
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .action-card {
+      background: var(--bg-secondary);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .action-icon {
+      width: 3rem;
+      height: 3rem;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .action-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .action-description {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main-content {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .quick-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="admin-container">
-    <!-- Modern Admin Header -->
-    <div class="admin-header">
-      <div>
-        <h2>🔧 Admin Dashboard</h2>
-        <div id="adminWelcome"></div>
-      </div>
-      <div class="header-actions">
-        <button onclick="logout()" class="logout-btn">Logout</button>
-      </div>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="../index.html" class="logo">DigiHub Admin</a>
+        
+        <ul class="nav-links">
+          <li><a href="../index.html">View Site</a></li>
+          <li><a href="admin-users.html">Users</a></li>
+          <li><a href="admin-products.html">Products</a></li>
+          <li><a href="admin-settings.html">Settings</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="../index.html" class="btn btn-secondary btn-small">
+            <i class="fas fa-home"></i>
+            View Site
+          </a>
+        </div>
+      </nav>
     </div>
+  </header>
 
-    <div class="admin-content">
-      <!-- Platform Statistics -->
-      <div class="quick-stats">
-        <div class="stat-card">
-          <span class="stat-icon">👥</span>
-          <div class="stat-number" id="totalUsers">0</div>
-          <div class="stat-label">Total Users</div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">📦</span>
-          <div class="stat-number" id="totalProducts">0</div>
-          <div class="stat-label">Total Products</div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">💰</span>
-          <div class="stat-number" id="totalRevenue">$0</div>
-          <div class="stat-label">Total Revenue</div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">🛒</span>
-          <div class="stat-number" id="totalOrders">0</div>
-          <div class="stat-label">Total Orders</div>
-        </div>
-      </div>
+  <!-- Main Content -->
+  <main class="container">
+    <div class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h3 class="sidebar-title">
+          <i class="fas fa-shield-alt"></i>
+          Admin Panel
+        </h3>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link active">
+              <i class="fas fa-chart-line"></i>
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-users.html" class="nav-link">
+              <i class="fas fa-users"></i>
+              User Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-products.html" class="nav-link">
+              <i class="fas fa-box"></i>
+              Product Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-seller-applications.html" class="nav-link">
+              <i class="fas fa-store"></i>
+              Seller Applications
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-orders.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i>
+              Orders
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-analytics.html" class="nav-link">
+              <i class="fas fa-chart-bar"></i>
+              Analytics
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-settings.html" class="nav-link">
+              <i class="fas fa-cog"></i>
+              System Settings
+            </a>
+          </li>
+        </ul>
+      </aside>
 
-      <!-- Admin Navigation Sections -->
-      <div class="main-navigation">
-        <!-- User Management -->
-        <div class="nav-section">
-          <h2>👥 User Management</h2>
-          <p>Manage users, sellers, and account permissions</p>
-          <div class="nav-actions">
-            <a href="admin-users.html" class="nav-btn">
-              <span class="nav-icon">👤</span>
-              <div class="nav-content">
-                <h3>Manage Users</h3>
-                <p>View and edit user accounts</p>
-              </div>
-            </a>
-            <a href="admin-seller-applications.html" class="nav-btn">
-              <span class="nav-icon">📝</span>
-              <div class="nav-content">
-                <h3>Seller Applications</h3>
-                <p>Review new seller requests</p>
-              </div>
-            </a>
+      <!-- Content Area -->
+      <section class="content-area">
+        <div class="content-header">
+          <div>
+            <h1 class="content-title">Admin Dashboard</h1>
+            <p class="content-subtitle">Welcome to the DigiHub administration panel</p>
           </div>
         </div>
 
-        <!-- Content Management -->
-        <div class="nav-section">
-          <h2>📦 Content Management</h2>
-          <p>Oversee products, reviews, and marketplace content</p>
-          <div class="nav-actions">
-            <a href="admin-products.html" class="nav-btn">
-              <span class="nav-icon">📦</span>
-              <div class="nav-content">
-                <h3>Manage Products</h3>
-                <p>Review and moderate products</p>
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon users">
+                <i class="fas fa-users"></i>
               </div>
-            </a>
-            <a href="admin-analytics.html" class="nav-btn">
-              <span class="nav-icon">📊</span>
-              <div class="nav-content">
-                <h3>Reports & Analytics</h3>
-                <p>View platform performance</p>
+              <span class="stat-change positive">+15.2%</span>
+            </div>
+            <div class="stat-value">2,847</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon products">
+                <i class="fas fa-box"></i>
               </div>
-            </a>
+              <span class="stat-change positive">+8.7%</span>
+            </div>
+            <div class="stat-value">1,234</div>
+            <div class="stat-label">Active Products</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon sales">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <span class="stat-change positive">+12.3%</span>
+            </div>
+            <div class="stat-value">5,678</div>
+            <div class="stat-label">Total Sales</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon revenue">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+              <span class="stat-change positive">+18.9%</span>
+            </div>
+            <div class="stat-value">$89,432</div>
+            <div class="stat-label">Total Revenue</div>
           </div>
         </div>
 
-        <!-- Platform Settings -->
-        <div class="nav-section">
-          <h2>⚙️ Platform Settings</h2>
-          <p>Configure platform settings and policies</p>
-          <div class="nav-actions">
-            <a href="admin-settings.html" class="nav-btn">
-              <span class="nav-icon">⚙️</span>
-              <div class="nav-content">
-                <h3>Platform Settings</h3>
-                <p>Configure system settings</p>
+        <!-- Recent Activity -->
+        <div class="activity-section">
+          <h3 class="section-title">
+            <i class="fas fa-clock"></i>
+            Recent Activity
+          </h3>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon user">
+                <i class="fas fa-user-plus"></i>
               </div>
-            </a>
-            <a href="admin-support.html" class="nav-btn">
-              <span class="nav-icon">🎧</span>
-              <div class="nav-content">
-                <h3>Support Tickets</h3>
-                <p>Handle user support requests</p>
+              <div class="activity-content">
+                <div class="activity-title">New user registered</div>
+                <div class="activity-time">2 minutes ago</div>
               </div>
-            </a>
+              <div class="activity-amount">john.doe@example.com</div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon product">
+                <i class="fas fa-box"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">New product added</div>
+                <div class="activity-time">15 minutes ago</div>
+              </div>
+              <div class="activity-amount">Music Bundle</div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon sale">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Large sale completed</div>
+                <div class="activity-time">1 hour ago</div>
+              </div>
+              <div class="activity-amount">$299.99</div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon system">
+                <i class="fas fa-cog"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">System maintenance</div>
+                <div class="activity-time">3 hours ago</div>
+              </div>
+              <div class="activity-amount">Completed</div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon user">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Seller application approved</div>
+                <div class="activity-time">5 hours ago</div>
+              </div>
+              <div class="activity-amount">AudioMaster</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Recent Activity Section -->
-      <div class="profile-section">
-        <h3>📋 Recent Platform Activity</h3>
-        <div id="recentActivity" class="activity-feed">
-          <!-- Recent activity will be populated by JavaScript -->
-        </div>
-      </div>
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <div class="action-card" onclick="window.location.href='admin-users.html'">
+            <div class="action-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="action-title">Manage Users</div>
+            <div class="action-description">View, edit, and manage user accounts</div>
+          </div>
 
-      <!-- Platform Health Section -->
-      <div class="profile-section">
-        <h3>🏥 Platform Health</h3>
-        <div id="platformHealth" class="health-indicators">
-          <!-- Platform health indicators will be populated by JavaScript -->
+          <div class="action-card" onclick="window.location.href='admin-products.html'">
+            <div class="action-icon">
+              <i class="fas fa-box"></i>
+            </div>
+            <div class="action-title">Manage Products</div>
+            <div class="action-description">Review and manage product listings</div>
+          </div>
+
+          <div class="action-card" onclick="window.location.href='admin-seller-applications.html'">
+            <div class="action-icon">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="action-title">Seller Applications</div>
+            <div class="action-description">Review pending seller applications</div>
+          </div>
+
+          <div class="action-card" onclick="window.location.href='admin-settings.html'">
+            <div class="action-icon">
+              <i class="fas fa-cog"></i>
+            </div>
+            <div class="action-title">System Settings</div>
+            <div class="action-description">Configure platform settings</div>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
-  </div>
+  </main>
 
-  <script src="../../assets/js/api.js"></script>
-  <script src="../../assets/js/clean-app.js"></script>
+  <script>
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize sample data if none exists
+      initializeSampleData();
+      
+      // Load dashboard data
+      loadDashboardData();
+      
+      // Set up real-time updates (simulated)
+      setInterval(updateActivity, 30000); // Update every 30 seconds
+    });
+
+    function initializeSampleData() {
+      // Initialize users if none exist
+      if (!localStorage.getItem('users')) {
+        const sampleUsers = [
+          {
+            id: 1,
+            firstName: 'John',
+            lastName: 'Doe',
+            email: 'john.doe@example.com',
+            role: 'buyer',
+            createdAt: new Date(Date.now() - 86400000 * 2).toISOString() // 2 days ago
+          },
+          {
+            id: 2,
+            firstName: 'Jane',
+            lastName: 'Smith',
+            email: 'jane.smith@example.com',
+            role: 'seller',
+            createdAt: new Date(Date.now() - 86400000 * 5).toISOString() // 5 days ago
+          },
+          {
+            id: 3,
+            firstName: 'Mike',
+            lastName: 'Johnson',
+            email: 'mike.johnson@example.com',
+            role: 'buyer',
+            createdAt: new Date(Date.now() - 86400000 * 1).toISOString() // 1 day ago
+          }
+        ];
+        localStorage.setItem('users', JSON.stringify(sampleUsers));
+      }
+
+      // Initialize products if none exist
+      if (!localStorage.getItem('products')) {
+        const sampleProducts = [
+          {
+            id: 1,
+            name: 'Premium Music Bundle',
+            price: 29.99,
+            category: 'music',
+            seller: 'jane.smith@example.com',
+            status: 'active',
+            createdAt: new Date(Date.now() - 86400000 * 3).toISOString()
+          },
+          {
+            id: 2,
+            name: 'Design Templates Pack',
+            price: 19.99,
+            category: 'graphics',
+            seller: 'jane.smith@example.com',
+            status: 'active',
+            createdAt: new Date(Date.now() - 86400000 * 1).toISOString()
+          },
+          {
+            id: 3,
+            name: 'E-book Collection',
+            price: 14.99,
+            category: 'books',
+            seller: 'jane.smith@example.com',
+            status: 'pending',
+            createdAt: new Date(Date.now() - 86400000 * 4).toISOString()
+          }
+        ];
+        localStorage.setItem('products', JSON.stringify(sampleProducts));
+      }
+
+      // Initialize orders if none exist
+      if (!localStorage.getItem('orders')) {
+        const sampleOrders = [
+          {
+            id: 1,
+            buyerId: 1,
+            buyerEmail: 'john.doe@example.com',
+            products: ['Premium Music Bundle'],
+            total: 29.99,
+            status: 'completed',
+            createdAt: new Date(Date.now() - 86400000 * 1).toISOString()
+          },
+          {
+            id: 2,
+            buyerId: 3,
+            buyerEmail: 'mike.johnson@example.com',
+            products: ['Design Templates Pack'],
+            total: 19.99,
+            status: 'completed',
+            createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
+          }
+        ];
+        localStorage.setItem('orders', JSON.stringify(sampleOrders));
+      }
+    }
+
+    function loadDashboardData() {
+      console.log('Loading admin dashboard data...');
+      
+      // Load real data from localStorage
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      const products = JSON.parse(localStorage.getItem('products')) || [];
+      const orders = JSON.parse(localStorage.getItem('orders')) || [];
+      const applications = JSON.parse(localStorage.getItem('sellerApplications')) || [];
+      
+      // Calculate real statistics
+      const totalUsers = users.length;
+      const activeProducts = products.filter(p => p.status === 'active' || p.status === 'approved').length;
+      const totalSales = orders.length;
+      const totalRevenue = orders.reduce((sum, order) => sum + (parseFloat(order.total) || 0), 0);
+      
+      // Calculate pending applications
+      const pendingApplications = applications.filter(app => app.status === 'pending');
+      
+      // Update dashboard statistics
+      updateStatCard('users', totalUsers);
+      updateStatCard('products', activeProducts);
+      updateStatCard('sales', totalSales);
+      updateStatCard('revenue', totalRevenue);
+      
+      // Add notification badge for pending applications
+      if (pendingApplications.length > 0) {
+        const sellerAppLink = document.querySelector('a[href="admin-seller-applications.html"]');
+        if (sellerAppLink) {
+          // Remove existing badge if any
+          const existingBadge = sellerAppLink.querySelector('span[style*="background: var(--error)"]');
+          if (existingBadge) {
+            existingBadge.remove();
+          }
+          
+          const badge = document.createElement('span');
+          badge.style.cssText = `
+            background: var(--error);
+            color: white;
+            border-radius: 50%;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+          `;
+          badge.textContent = pendingApplications.length;
+          sellerAppLink.appendChild(badge);
+        }
+      }
+      
+      // Update recent activity with real data
+      updateRecentActivity(users, products, orders, applications);
+    }
+
+    function updateStatCard(type, value) {
+      const statCard = document.querySelector(`.stat-card:nth-child(${getStatCardIndex(type)}) .stat-value`);
+      if (statCard) {
+        if (type === 'revenue') {
+          statCard.textContent = `$${value.toFixed(2)}`;
+        } else {
+          statCard.textContent = value.toLocaleString();
+        }
+      }
+    }
+
+    function getStatCardIndex(type) {
+      const cardOrder = ['users', 'products', 'sales', 'revenue'];
+      return cardOrder.indexOf(type) + 1;
+    }
+
+    function updateRecentActivity(users, products, orders, applications) {
+      const activityList = document.querySelector('.activity-list');
+      if (!activityList) return;
+      
+      // Clear existing activities
+      activityList.innerHTML = '';
+      
+      // Create activities from real data
+      const activities = [];
+      
+      // Add recent user registrations
+      const recentUsers = users.slice(-3).reverse();
+      recentUsers.forEach(user => {
+        activities.push({
+          type: 'user',
+          title: 'New user registered',
+          time: user.createdAt || 'Recently',
+          amount: user.email || 'user@example.com',
+          icon: 'fas fa-user-plus'
+        });
+      });
+      
+      // Add recent products
+      const recentProducts = products.slice(-3).reverse();
+      recentProducts.forEach(product => {
+        activities.push({
+          type: 'product',
+          title: 'New product added',
+          time: product.createdAt || 'Recently',
+          amount: product.name || 'Product',
+          icon: 'fas fa-box'
+        });
+      });
+      
+      // Add recent orders
+      const recentOrders = orders.slice(-3).reverse();
+      recentOrders.forEach(order => {
+        activities.push({
+          type: 'sale',
+          title: 'Sale completed',
+          time: order.createdAt || 'Recently',
+          amount: `$${parseFloat(order.total || 0).toFixed(2)}`,
+          icon: 'fas fa-dollar-sign'
+        });
+      });
+      
+      // Add recent application approvals
+      const approvedApplications = applications.filter(app => app.status === 'approved').slice(-2);
+      approvedApplications.forEach(app => {
+        activities.push({
+          type: 'user',
+          title: 'Seller application approved',
+          time: app.submittedAt ? new Date(app.submittedAt).toLocaleDateString() : 'Recently',
+          amount: app.businessName || 'Business',
+          icon: 'fas fa-user-check'
+        });
+      });
+      
+      // Sort activities by time (most recent first) and take top 5
+      const sortedActivities = activities
+        .sort((a, b) => new Date(b.time) - new Date(a.time))
+        .slice(0, 5);
+      
+      // Render activities
+      sortedActivities.forEach(activity => {
+        const activityItem = document.createElement('div');
+        activityItem.className = 'activity-item';
+        activityItem.innerHTML = `
+          <div class="activity-icon ${activity.type}">
+            <i class="${activity.icon}"></i>
+          </div>
+          <div class="activity-content">
+            <div class="activity-title">${activity.title}</div>
+            <div class="activity-time">${activity.time}</div>
+          </div>
+          <div class="activity-amount">${activity.amount}</div>
+        `;
+        activityList.appendChild(activityItem);
+      });
+      
+      // If no activities, show placeholder
+      if (sortedActivities.length === 0) {
+        activityList.innerHTML = `
+          <div class="activity-item">
+            <div class="activity-icon system">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="activity-content">
+              <div class="activity-title">No recent activity</div>
+              <div class="activity-time">Start using the platform to see activity</div>
+            </div>
+            <div class="activity-amount">-</div>
+          </div>
+        `;
+      }
+    }
+
+    function updateActivity() {
+      // Simulate real-time activity updates
+      console.log('Updating admin activity...');
+    }
+
+    // Navigation active state
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html> 

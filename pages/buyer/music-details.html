@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Loops Bundle - DigiHub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.2rem;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #e9ecef;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Product Section */
+        .product-section {
+            padding: 3rem 0;
+        }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .product-category {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.2;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+        }
+
+        .rating-text {
+            color: #666;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .product-description {
+            color: #666;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .product-features {
+            list-style: none;
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            color: #666;
+        }
+
+        .product-features li::before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e9ecef;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: #f8f9fa;
+            border-color: #667eea;
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* Product Details */
+        .product-details {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .details-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .product-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-title {
+                font-size: 2rem;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .details-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="../index.html" class="logo">DigiHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html">Shop</a></li>
+                <li><a href="buyer-wishlist.html">Wishlist</a></li>
+                <li><a href="buyer-purchases.html">My Purchases</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="shopping-cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+                <a href="../login.html" class="btn btn-primary">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="container">
+            <div class="product-layout">
+    <div>
+                    <img src="../../assets/images/music.jpeg" alt="Music Loops Bundle" class="product-image">
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-category">Music</div>
+                    <h1 class="product-title">Music Loops Bundle</h1>
+                    
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <div class="rating-text">4.8 (124 reviews)</div>
+                    </div>
+                    
+                    <div class="product-price">$29.99</div>
+                    
+                    <p class="product-description">
+                        Professional royalty-free music loops for your projects. This comprehensive bundle includes 50 high-quality loops perfect for videos, podcasts, presentations, and any creative project. Each loop is professionally mixed and mastered for immediate use.
+                    </p>
+                    
+                    <ul class="product-features">
+                        <li>50 high-quality music loops</li>
+                        <li>Multiple genres included (Electronic, Ambient, Rock, Pop)</li>
+                        <li>Professional mixing and mastering</li>
+                        <li>Royalty-free for commercial use</li>
+                        <li>Instant download after purchase</li>
+                        <li>Compatible with all major DAWs</li>
+                    </ul>
+                    
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity(-1)">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1" id="quantityInput">
+                        <button class="quantity-btn" onclick="updateQuantity(1)">+</button>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-large" onclick="addToCart()">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="addToWishlist()">
+                            <i class="fas fa-heart"></i> Add to Wishlist
+                        </button>
+    </div>
+    </div>
+  </div>
+            
+            <div class="product-details">
+                <div class="details-tabs">
+                    <button class="tab-btn active" onclick="showTab('description')">Description</button>
+                    <button class="tab-btn" onclick="showTab('specifications')">Specifications</button>
+                    <button class="tab-btn" onclick="showTab('reviews')">Reviews</button>
+                </div>
+                
+                <div id="description" class="tab-content active">
+                    <h3>Product Description</h3>
+                    <p>This Music Loops Bundle is the perfect solution for content creators, musicians, and producers who need high-quality, royalty-free music for their projects. Each loop has been carefully crafted by professional musicians and sound engineers.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul>
+                        <li>50 professionally produced music loops</li>
+                        <li>Multiple BPM variations (90-140 BPM)</li>
+                        <li>High-quality WAV and MP3 formats</li>
+                        <li>Detailed documentation and usage guide</li>
+                        <li>Lifetime updates and support</li>
+                    </ul>
+                    
+                    <h4>Perfect For:</h4>
+                    <ul>
+                        <li>YouTube videos and content creation</li>
+                        <li>Podcast intros and outros</li>
+                        <li>Presentation backgrounds</li>
+                        <li>Commercial projects</li>
+                        <li>Personal music production</li>
+                    </ul>
+                </div>
+                
+                <div id="specifications" class="tab-content">
+                    <h3>Technical Specifications</h3>
+                    <ul>
+                        <li><strong>Format:</strong> WAV (24-bit, 44.1kHz) & MP3 (320kbps)</li>
+                        <li><strong>Total Duration:</strong> 2 hours of music</li>
+                        <li><strong>BPM Range:</strong> 90-140 BPM</li>
+                        <li><strong>Key:</strong> Various (C, G, D, A, E)</li>
+                        <li><strong>Genre:</strong> Electronic, Ambient, Rock, Pop, Hip-Hop</li>
+                        <li><strong>License:</strong> Royalty-free for commercial use</li>
+                        <li><strong>File Size:</strong> 1.2 GB (WAV), 280 MB (MP3)</li>
+                    </ul>
+                </div>
+                
+                <div id="reviews" class="tab-content">
+                    <h3>Customer Reviews</h3>
+                    <div class="review">
+                        <div class="stars">★★★★★</div>
+                        <h4>Amazing quality!</h4>
+                        <p>"These loops are incredibly well-produced. I use them in all my YouTube videos now. Great value for money!"</p>
+                        <small>- Sarah M., Content Creator</small>
+                    </div>
+                    <div class="review">
+                        <div class="stars">★★★★★</div>
+                        <h4>Professional grade</h4>
+                        <p>"The quality is outstanding. These loops sound like they came from a professional studio. Highly recommended!"</p>
+                        <small>- Mike R., Music Producer</small>
+                    </div>
+      </div>
+    </div>
+  </div>
+    </section>
+
+  <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartBadge();
+        });
+
+        // Update quantity
+        function updateQuantity(change) {
+            const input = document.getElementById('quantityInput');
+            const newQuantity = Math.max(1, parseInt(input.value) + change);
+            input.value = newQuantity;
+        }
+
+        // Add to cart
+        function addToCart() {
+            const quantity = parseInt(document.getElementById('quantityInput').value);
+            const product = {
+                id: 1,
+                title: "Music Loops Bundle",
+                price: 29.99,
+                image: "../../assets/images/music.jpeg",
+                quantity: quantity
+            };
+
+            const existingItem = cart.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push(product);
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            showNotification(`${product.title} added to cart!`);
+        }
+
+        // Add to wishlist
+        function addToWishlist() {
+            const product = {
+                id: 1,
+                title: "Music Loops Bundle",
+                description: "Professional royalty-free music loops for your projects.",
+                price: 29.99,
+                image: "../../assets/images/music.jpeg",
+                category: "music",
+                rating: 4.8,
+                ratingCount: 124
+            };
+
+            if (!wishlist.find(item => item.id === product.id)) {
+                wishlist.push(product);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                showNotification(`${product.title} added to wishlist!`);
+            } else {
+                showNotification(`${product.title} is already in your wishlist!`);
+            }
+        }
+
+        // Show tab content
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Update cart badge
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+            badge.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span style="margin-left: 0.5rem;">${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+    }
+  </script>
+</body>
+</html> 

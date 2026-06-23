@@ -1,210 +1,962 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Platform Settings - Admin</title>
-  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Settings - Admin Dashboard</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-dark: #5a6fd8;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --bg-tertiary: #f3f4f6;
+      --border: #e5e7eb;
+      --border-light: #f3f4f6;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+      font-size: 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+      width: 100%;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--primary);
+    }
+
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #22c55e;
+    }
+
+    /* Main Content */
+    .main-content {
+      display: flex;
+      flex: 1;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-menu {
+      list-style: none;
+    }
+
+    .nav-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      text-decoration: none;
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-secondary);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .nav-link i {
+      width: 1.2rem;
+      text-align: center;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .content-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .content-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Settings Sections */
+    .settings-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: all 0.3s;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgb(102 126 234 / 0.1);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--border);
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .toggle-slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .toggle-slider:before {
+      transform: translateX(26px);
+    }
+
+    .toggle-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+
+    .toggle-info {
+      flex: 1;
+    }
+
+    .toggle-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .toggle-description {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Settings Card */
+    .settings-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    /* Backup Section */
+    .backup-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .backup-item {
+      background: var(--bg-primary);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .backup-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .backup-info {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    /* System Info */
+    .system-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-item {
+      background: var(--bg-secondary);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Form Actions */
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main-content {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+      
+      .backup-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="admin-container">
-    <div class="admin-header">
-      <h2>Platform Settings</h2>
-      <div id="adminWelcome"></div>
-      <a href="admin-dashboard.html" class="back-btn">← Back to Dashboard</a>
-    </div>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="../index.html" class="logo">DigiHub Admin</a>
+        
+        <ul class="nav-links">
+          <li><a href="../index.html">View Site</a></li>
+          <li><a href="admin-users.html">Users</a></li>
+          <li><a href="admin-products.html">Products</a></li>
+          <li><a href="admin-settings.html">Settings</a></li>
+        </ul>
 
-    <!-- General Settings -->
-    <div class="report-section">
-      <h3>General Settings</h3>
-      <form id="generalSettingsForm">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
+        <div class="nav-actions">
+          <a href="../index.html" class="btn btn-secondary btn-small">
+            <i class="fas fa-home"></i>
+            View Site
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h3 class="sidebar-title">
+          <i class="fas fa-shield-alt"></i>
+          Admin Panel
+        </h3>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="fas fa-chart-line"></i>
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-users.html" class="nav-link">
+              <i class="fas fa-users"></i>
+              User Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-products.html" class="nav-link">
+              <i class="fas fa-box"></i>
+              Product Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-seller-applications.html" class="nav-link">
+              <i class="fas fa-store"></i>
+              Seller Applications
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-orders.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i>
+              Orders
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-analytics.html" class="nav-link">
+              <i class="fas fa-chart-bar"></i>
+              Analytics
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="admin-settings.html" class="nav-link active">
+              <i class="fas fa-cog"></i>
+              System Settings
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Content Area -->
+      <section class="content-area">
+        <div class="content-header">
           <div>
-            <label>Platform Name:</label>
-            <input type="text" id="platformName" value="Digital Marketplace" />
-          </div>
-          <div>
-            <label>Platform Email:</label>
-            <input type="email" id="platformEmail" value="admin@marketplace.com" />
-          </div>
-          <div>
-            <label>Commission Rate (%):</label>
-            <input type="number" id="commissionRate" value="10" min="0" max="50" />
-          </div>
-          <div>
-            <label>Currency:</label>
-            <select id="currency">
-              <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="GBP">GBP (£)</option>
-            </select>
+            <h1 class="content-title">System Settings</h1>
+            <p class="content-subtitle">Configure platform settings and manage system preferences</p>
           </div>
         </div>
-        <button type="submit" style="margin-top: 1em;">Save General Settings</button>
-      </form>
-    </div>
 
-    <!-- User Settings -->
-    <div class="report-section">
-      <h3>User Settings</h3>
-      <form id="userSettingsForm">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
-          <div>
-            <label>
-              <input type="checkbox" id="allowRegistration" checked />
-              Allow New User Registration
-            </label>
-          </div>
-          <div>
-            <label>
-              <input type="checkbox" id="requireEmailVerification" />
-              Require Email Verification
-            </label>
-          </div>
-          <div>
-            <label>
-              <input type="checkbox" id="allowSellerMode" checked />
-              Allow Users to Switch to Seller Mode
-            </label>
-          </div>
-          <div>
-            <label>
-              <input type="checkbox" id="autoApproveProducts" checked />
-              Auto-approve New Products
-            </label>
+        <!-- General Settings -->
+        <div class="settings-section">
+          <h3 class="section-title">
+            <i class="fas fa-cog"></i>
+            General Settings
+          </h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Platform Name</label>
+              <input type="text" class="form-input" id="platformName" value="DigiHub">
+              <div class="form-hint">The name displayed throughout the platform</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Platform URL</label>
+              <input type="url" class="form-input" id="platformUrl" value="https://digihub.com">
+              <div class="form-hint">The main URL of your platform</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Admin Email</label>
+              <input type="email" class="form-input" id="adminEmail" value="admin@digihub.com">
+              <div class="form-hint">Primary admin contact email</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Support Email</label>
+              <input type="email" class="form-input" id="supportEmail" value="support@digihub.com">
+              <div class="form-hint">Customer support email address</div>
+            </div>
           </div>
         </div>
-        <button type="submit" style="margin-top: 1em;">Save User Settings</button>
-      </form>
-    </div>
 
-    <!-- Payment Settings -->
-    <div class="report-section">
-      <h3>Payment Settings</h3>
-      <form id="paymentSettingsForm">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
-          <div>
-            <label>Minimum Product Price:</label>
-            <input type="number" id="minPrice" value="1" min="0" step="0.01" />
+        <!-- Platform Features -->
+        <div class="settings-section">
+          <h3 class="section-title">
+            <i class="fas fa-toggle-on"></i>
+            Platform Features
+          </h3>
+          
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-title">User Registration</div>
+              <div class="toggle-description">Allow new users to register accounts</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="userRegistration" checked>
+              <span class="toggle-slider"></span>
+            </label>
           </div>
-          <div>
-            <label>Maximum Product Price:</label>
-            <input type="number" id="maxPrice" value="1000" min="1" step="0.01" />
-          </div>
-          <div>
-            <label>Payment Gateway:</label>
-            <select id="paymentGateway">
-              <option value="stripe">Stripe</option>
-              <option value="paypal">PayPal</option>
-              <option value="square">Square</option>
-            </select>
-          </div>
-          <div>
-            <label>Payout Schedule:</label>
-            <select id="payoutSchedule">
-              <option value="weekly">Weekly</option>
-              <option value="biweekly">Bi-weekly</option>
-              <option value="monthly">Monthly</option>
-            </select>
-          </div>
-        </div>
-        <button type="submit" style="margin-top: 1em;">Save Payment Settings</button>
-      </form>
-    </div>
 
-    <!-- Content Settings -->
-    <div class="report-section">
-      <h3>Content Settings</h3>
-      <form id="contentSettingsForm">
-        <div style="display: grid; grid-template-columns: 1fr; gap: 1em;">
-          <div>
-            <label>Maximum File Size (MB):</label>
-            <input type="number" id="maxFileSize" value="100" min="1" max="1000" />
-          </div>
-          <div>
-            <label>Allowed File Types:</label>
-            <textarea id="allowedFileTypes" rows="3">pdf,doc,docx,zip,mp4,mp3,jpg,png,psd,ai,sketch</textarea>
-          </div>
-          <div>
-            <label>
-              <input type="checkbox" id="moderateContent" />
-              Moderate Content Before Publishing
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-title">Seller Applications</div>
+              <div class="toggle-description">Allow users to apply to become sellers</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sellerApplications" checked>
+              <span class="toggle-slider"></span>
             </label>
           </div>
-          <div>
-            <label>
-              <input type="checkbox" id="allowReviews" checked />
-              Allow Product Reviews
-            </label>
-          </div>
-        </div>
-        <button type="submit" style="margin-top: 1em;">Save Content Settings</button>
-      </form>
-    </div>
 
-    <!-- Email Settings -->
-    <div class="report-section">
-      <h3>Email Notifications</h3>
-      <form id="emailSettingsForm">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
-          <div>
-            <label>
-              <input type="checkbox" id="emailNewUser" checked />
-              Welcome Email for New Users
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-title">Product Reviews</div>
+              <div class="toggle-description">Allow customers to review products</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="productReviews" checked>
+              <span class="toggle-slider"></span>
             </label>
           </div>
-          <div>
-            <label>
-              <input type="checkbox" id="emailPurchase" checked />
-              Purchase Confirmation Email
-            </label>
-          </div>
-          <div>
-            <label>
-              <input type="checkbox" id="emailSale" checked />
-              Sale Notification for Sellers
-            </label>
-          </div>
-          <div>
-            <label>
-              <input type="checkbox" id="emailWeeklyReport" />
-              Weekly Reports to Admins
-            </label>
-          </div>
-        </div>
-        <button type="submit" style="margin-top: 1em;">Save Email Settings</button>
-      </form>
-    </div>
 
-    <!-- Security Settings -->
-    <div class="report-section">
-      <h3>Security Settings</h3>
-      <form id="securitySettingsForm">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1em;">
-          <div>
-            <label>Password Minimum Length:</label>
-            <input type="number" id="minPasswordLength" value="6" min="4" max="20" />
-          </div>
-          <div>
-            <label>Session Timeout (minutes):</label>
-            <input type="number" id="sessionTimeout" value="60" min="15" max="480" />
-          </div>
-          <div>
-            <label>
-              <input type="checkbox" id="requireStrongPassword" />
-              Require Strong Passwords
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-title">Email Notifications</div>
+              <div class="toggle-description">Send email notifications to users</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="emailNotifications" checked>
+              <span class="toggle-slider"></span>
             </label>
           </div>
-          <div>
-            <label>
-              <input type="checkbox" id="enableTwoFactor" />
-              Enable Two-Factor Authentication
+
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-title">Maintenance Mode</div>
+              <div class="toggle-description">Put the platform in maintenance mode</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="maintenanceMode">
+              <span class="toggle-slider"></span>
             </label>
           </div>
         </div>
-        <button type="submit" style="margin-top: 1em;">Save Security Settings</button>
-      </form>
+
+        <!-- Commission Settings -->
+        <div class="settings-section">
+          <h3 class="section-title">
+            <i class="fas fa-percentage"></i>
+            Commission & Fees
+          </h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Platform Commission (%)</label>
+              <input type="number" class="form-input" id="platformCommission" value="15" min="0" max="100" step="0.1">
+              <div class="form-hint">Percentage taken by the platform from each sale</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Transaction Fee ($)</label>
+              <input type="number" class="form-input" id="transactionFee" value="0.30" min="0" step="0.01">
+              <div class="form-hint">Fixed fee charged per transaction</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Minimum Payout ($)</label>
+              <input type="number" class="form-input" id="minimumPayout" value="50" min="0" step="0.01">
+              <div class="form-hint">Minimum amount required for seller payouts</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Payout Schedule</label>
+              <select class="form-select" id="payoutSchedule">
+                <option value="weekly">Weekly</option>
+                <option value="biweekly">Bi-weekly</option>
+                <option value="monthly" selected>Monthly</option>
+              </select>
+              <div class="form-hint">How often sellers receive payouts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="settings-section">
+          <h3 class="section-title">
+            <i class="fas fa-shield-alt"></i>
+            Security Settings
+          </h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Session Timeout (minutes)</label>
+              <input type="number" class="form-input" id="sessionTimeout" value="60" min="5" max="1440">
+              <div class="form-hint">How long before users are logged out due to inactivity</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Max Login Attempts</label>
+              <input type="number" class="form-input" id="maxLoginAttempts" value="5" min="1" max="20">
+              <div class="form-hint">Maximum failed login attempts before account lockout</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Lockout Duration (minutes)</label>
+              <input type="number" class="form-input" id="lockoutDuration" value="30" min="5" max="1440">
+              <div class="form-hint">How long accounts are locked after max attempts</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password Minimum Length</label>
+              <input type="number" class="form-input" id="passwordMinLength" value="8" min="6" max="50">
+              <div class="form-hint">Minimum required password length</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup & Maintenance -->
+        <div class="settings-section">
+          <h3 class="section-title">
+            <i class="fas fa-database"></i>
+            Backup & Maintenance
+          </h3>
+          
+          <div class="backup-actions">
+            <div class="backup-item">
+              <div class="backup-title">Database Backup</div>
+              <div class="backup-info">Last backup: 2 hours ago</div>
+              <button class="btn btn-primary btn-small" onclick="createBackup()">
+                <i class="fas fa-download"></i>
+                Create Backup
+              </button>
+            </div>
+            
+            <div class="backup-item">
+              <div class="backup-title">System Logs</div>
+              <div class="backup-info">Log file size: 45.2 MB</div>
+              <button class="btn btn-secondary btn-small" onclick="downloadLogs()">
+                <i class="fas fa-file-alt"></i>
+                Download Logs
+              </button>
+            </div>
+            
+            <div class="backup-item">
+              <div class="backup-title">Cache Management</div>
+              <div class="backup-info">Cache size: 12.8 MB</div>
+              <button class="btn btn-warning btn-small" onclick="clearCache()">
+                <i class="fas fa-broom"></i>
+                Clear Cache
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Information -->
+        <div class="settings-section">
+          <h3 class="section-title">
+            <i class="fas fa-info-circle"></i>
+            System Information
+          </h3>
+          
+          <div class="system-info">
+            <div class="info-item">
+              <div class="info-label">Platform Version</div>
+              <div class="info-value">1.0.0</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">PHP Version</div>
+              <div class="info-value">8.1.0</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Database</div>
+              <div class="info-value">MongoDB 5.0</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Server</div>
+              <div class="info-value">Node.js 18.0</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Uptime</div>
+              <div class="info-value">15 days, 8 hours</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Memory Usage</div>
+              <div class="info-value">45.2%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="resetSettings()">
+            <i class="fas fa-undo"></i>
+            Reset to Defaults
+          </button>
+          <button class="btn btn-primary" onclick="saveSettings()">
+            <i class="fas fa-save"></i>
+            Save Settings
+          </button>
+        </div>
+      </section>
     </div>
-  </div>
-  <script src="../../assets/js/script.js"></script>
+  </main>
+
+  <script>
+    // Initialize settings
+    document.addEventListener('DOMContentLoaded', function() {
+      loadSettings();
+    });
+
+    function loadSettings() {
+      // In a real application, this would load settings from an API
+      console.log('Loading system settings...');
+    }
+
+    function saveSettings() {
+      // Collect all settings
+      const settings = {
+        general: {
+          platformName: document.getElementById('platformName').value,
+          platformUrl: document.getElementById('platformUrl').value,
+          adminEmail: document.getElementById('adminEmail').value,
+          supportEmail: document.getElementById('supportEmail').value
+        },
+        features: {
+          userRegistration: document.getElementById('userRegistration').checked,
+          sellerApplications: document.getElementById('sellerApplications').checked,
+          productReviews: document.getElementById('productReviews').checked,
+          emailNotifications: document.getElementById('emailNotifications').checked,
+          maintenanceMode: document.getElementById('maintenanceMode').checked
+        },
+        commission: {
+          platformCommission: parseFloat(document.getElementById('platformCommission').value),
+          transactionFee: parseFloat(document.getElementById('transactionFee').value),
+          minimumPayout: parseFloat(document.getElementById('minimumPayout').value),
+          payoutSchedule: document.getElementById('payoutSchedule').value
+        },
+        security: {
+          sessionTimeout: parseInt(document.getElementById('sessionTimeout').value),
+          maxLoginAttempts: parseInt(document.getElementById('maxLoginAttempts').value),
+          lockoutDuration: parseInt(document.getElementById('lockoutDuration').value),
+          passwordMinLength: parseInt(document.getElementById('passwordMinLength').value)
+        }
+      };
+
+      // In a real application, this would send to an API
+      console.log('Saving settings:', settings);
+      
+      // Show success message
+      alert('Settings saved successfully!');
+    }
+
+    function resetSettings() {
+      if (confirm('Are you sure you want to reset all settings to their default values? This action cannot be undone.')) {
+        // Reset form values to defaults
+        document.getElementById('platformName').value = 'DigiHub';
+        document.getElementById('platformUrl').value = 'https://digihub.com';
+        document.getElementById('adminEmail').value = 'admin@digihub.com';
+        document.getElementById('supportEmail').value = 'support@digihub.com';
+        document.getElementById('platformCommission').value = '15';
+        document.getElementById('transactionFee').value = '0.30';
+        document.getElementById('minimumPayout').value = '50';
+        document.getElementById('payoutSchedule').value = 'monthly';
+        document.getElementById('sessionTimeout').value = '60';
+        document.getElementById('maxLoginAttempts').value = '5';
+        document.getElementById('lockoutDuration').value = '30';
+        document.getElementById('passwordMinLength').value = '8';
+        
+        // Reset toggles
+        document.getElementById('userRegistration').checked = true;
+        document.getElementById('sellerApplications').checked = true;
+        document.getElementById('productReviews').checked = true;
+        document.getElementById('emailNotifications').checked = true;
+        document.getElementById('maintenanceMode').checked = false;
+        
+        console.log('Settings reset to defaults');
+        alert('Settings have been reset to default values.');
+      }
+    }
+
+    function createBackup() {
+      console.log('Creating database backup...');
+      alert('Database backup initiated. You will receive a notification when it\'s complete.');
+    }
+
+    function downloadLogs() {
+      console.log('Downloading system logs...');
+      alert('System logs download initiated.');
+    }
+
+    function clearCache() {
+      if (confirm('Are you sure you want to clear the system cache? This may temporarily slow down the platform.')) {
+        console.log('Clearing system cache...');
+        alert('System cache cleared successfully.');
+      }
+    }
+  </script>
 </body>
 </html> 

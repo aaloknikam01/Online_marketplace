@@ -377,6 +377,134 @@ if (document.getElementById('profileForm')) {
 }
 
 // ==============================================
+// INFINITE SCROLL FOR LANDING PAGE
+// ==============================================
+let currentPageNum = 1;
+let isLoadingMore = false;
+let allProductsLoaded = false;
+
+async function loadMoreProducts() {
+  if (isLoadingMore || allProductsLoaded) return;
+  isLoadingMore = true;
+  showLoadingState();
+  try {
+    const response = await API.get(`/products?page=${currentPageNum}`);
+    if (response.success && response.data.products.length > 0) {
+      appendProducts(response.data.products);
+      currentPageNum++;
+      if (response.data.products.length < (response.data.pageSize || 10)) {
+        allProductsLoaded = true;
+      }
+    } else {
+      allProductsLoaded = true;
+    }
+  } catch (e) {
+    allProductsLoaded = true;
+  } finally {
+    hideLoadingState();
+    isLoadingMore = false;
+  }
+}
+
+function appendProducts(products) {
+  const productsContainer = document.getElementById('productsGrid');
+  if (!productsContainer) return;
+  productsContainer.innerHTML += products.map(product => createProductCard(product)).join('');
+}
+
+if (window.location.pathname.endsWith('index.html') || window.location.pathname === '/' || window.location.pathname === '') {
+  window.addEventListener('scroll', () => {
+    if (allProductsLoaded) return;
+    const scrollY = window.scrollY || window.pageYOffset;
+    const viewportHeight = window.innerHeight;
+    const fullHeight = document.body.offsetHeight;
+    if (scrollY + viewportHeight > fullHeight - 300) {
+      loadMoreProducts();
+    }
+  });
+  // Initial load
+  document.addEventListener('DOMContentLoaded', () => {
+    loadMoreProducts();
+  });
+}
+
+// ==============================================
+// MUSIC MANAGEMENT (Admin + Landing Page)
+// ==============================================
+function getMusicList() {
+  return JSON.parse(localStorage.getItem('musicList') || '[]');
+}
+function saveMusicList(list) {
+  localStorage.setItem('musicList', JSON.stringify(list));
+}
+function renderAdminMusicList() {
+  const musicList = getMusicList();
+  const container = document.getElementById('adminMusicList');
+  if (!container) return;
+  if (musicList.length === 0) {
+    container.innerHTML = '<div>No music uploaded yet.</div>';
+    return;
+  }
+  container.innerHTML = musicList.map(music => `
+    <div class="product-card">
+      <audio controls src="${music.fileUrl}" style="width:100%"></audio>
+      <div><strong>${music.name}</strong> by ${music.artist} <span style="font-size:0.9em;color:#888;">(${music.type})</span></div>
+      <div>Price: ₹${music.price}</div>
+    </div>
+  `).join('');
+}
+function renderLandingMusicLoop() {
+  const musicList = getMusicList();
+  const section = document.getElementById('musicLoopSection');
+  if (!section) return;
+  if (musicList.length === 0) {
+    section.innerHTML = '<div>No music loops available yet.</div>';
+    return;
+  }
+  section.innerHTML = musicList.map(music => `
+    <div class="product-card">
+      <audio controls src="${music.fileUrl}" style="width:100%"></audio>
+      <div><strong>${music.name}</strong> by ${music.artist} <span style="font-size:0.9em;color:#888;">(${music.type})</span></div>
+      <div>Price: ₹${music.price}</div>
+    </div>
+  `).join('');
+}
+// Handle admin music upload
+if (document.getElementById('musicUploadForm')) {
+  document.getElementById('musicUploadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('musicName').value.trim();
+    const artist = document.getElementById('artistName').value.trim();
+    const type = document.getElementById('musicType').value.trim();
+    const price = parseInt(document.getElementById('musicPrice').value, 10);
+    const fileInput = document.getElementById('musicFile');
+    const msg = document.getElementById('musicUploadMsg');
+    if (!fileInput.files[0]) {
+      msg.textContent = 'Please select a music file.';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const fileUrl = ev.target.result;
+      const musicList = getMusicList();
+      musicList.push({ name, artist, type, price, fileUrl });
+      saveMusicList(musicList);
+      msg.textContent = 'Music uploaded successfully!';
+      renderAdminMusicList();
+      renderLandingMusicLoop();
+      document.getElementById('musicUploadForm').reset();
+    };
+    reader.readAsDataURL(fileInput.files[0]);
+  });
+  // Initial render
+  renderAdminMusicList();
+}
+// On landing page, render music loop section if present
+if (document.getElementById('musicLoopSection')) {
+  renderLandingMusicLoop();
+}
+
+// ==============================================
 // INITIALIZATION
 // ==============================================
 

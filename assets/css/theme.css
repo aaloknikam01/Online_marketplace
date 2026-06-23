@@ -1,0 +1,150 @@
+:root {
+  --primary: #3A86FF;
+  --secondary: #8338EC;
+  --accent: #FFBE0B;
+  --background: #F8F9FA;
+  --text: #22223B;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(58, 134, 255, 0.08);
+  --transition: 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Poppins', 'Inter', 'Roboto', sans-serif;
+  margin: 0;
+  animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--transition), transform var(--transition);
+  padding: 2em;
+  margin: 1em 0;
+}
+.card:hover {
+  box-shadow: 0 8px 32px rgba(58, 134, 255, 0.16);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.button, button, input[type="submit"] {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75em 2em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 2px 8px rgba(58, 134, 255, 0.08);
+}
+.button:hover, button:hover, input[type="submit"]:hover {
+  background: var(--secondary);
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(131, 56, 236, 0.12);
+}
+
+.navbar {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(58, 134, 255, 0.04);
+  padding: 1em 2em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-link {
+  position: relative;
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.5em 1em;
+  transition: color var(--transition);
+  font-weight: 500;
+}
+.nav-link::after {
+  content: '';
+  display: block;
+  height: 2px;
+  width: 0;
+  background: var(--primary);
+  transition: width var(--transition);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+input, select, textarea {
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radius);
+  padding: 0.75em 1em;
+  font-size: 1em;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  margin-bottom: 1em;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(58, 134, 255, 0.12);
+  outline: none;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 2em auto;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: #e0e0e0;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 8px;
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+  align-items: center;
+}
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.text-center {
+  text-align: center;
+}
+.mt-2 { margin-top: 2em; }
+.mb-2 { margin-bottom: 2em; }
+
+/* Animations for fade-in sections */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInSection 0.8s forwards;
+}
+@keyframes fadeInSection {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+} 

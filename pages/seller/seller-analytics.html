@@ -1,140 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Sales Analytics - Seller</title>
-  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Analytics | DigiHub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #f9fafb; margin: 0; }
+    .container { display: flex; min-height: 100vh; }
+    .sidebar { width: 240px; background: #fff; border-right: 1px solid #e5e7eb; padding: 2rem 1rem; }
+    .sidebar ul { list-style: none; padding: 0; }
+    .sidebar li { margin-bottom: 1.5rem; }
+    .sidebar a { color: #6b7280; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.75rem; transition: color 0.2s; }
+    .sidebar a.active, .sidebar a:hover { color: #667eea; }
+    .sidebar i { width: 1.2rem; }
+    .main { flex: 1; padding: 2.5rem 2rem; }
+    .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+    .header-title { font-size: 2rem; font-weight: 600; color: #1f2937; }
+    .placeholder { background: #fff; border-radius: 1rem; padding: 3rem 2rem; text-align: center; color: #6b7280; box-shadow: 0 2px 8px 0 rgba(0,0,0,0.03); }
+    @media (max-width: 900px) { .container { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e5e7eb; } }
+  </style>
 </head>
 <body>
-  <div class="seller-container">
-    <div class="seller-header">
-      <h2>Sales Analytics</h2>
-      <div id="sellerWelcome"></div>
-      <div class="header-actions">
-        <a href="seller-dashboard.html" class="back-btn">← Back to Dashboard</a>
-        <button onclick="exportAnalytics()" class="export-btn">Export Report</button>
+  <div class="container">
+    <nav class="sidebar">
+      <ul>
+        <li><a href="seller-orders.html"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+        <li><a href="seller-analytics.html" class="active"><i class="fas fa-chart-line"></i> Analytics</a></li>
+        <li><a href="seller-payouts.html"><i class="fas fa-credit-card"></i> Payouts</a></li>
+        <li><a href="seller-profile.html"><i class="fas fa-user-cog"></i> Store Settings</a></li>
+      </ul>
+    </nav>
+    <main class="main">
+      <div class="header">
+        <div class="header-title"><i class="fas fa-chart-line"></i> Analytics</div>
       </div>
-    </div>
-
-    <!-- Time Period Selector -->
-    <div class="analytics-controls">
-      <div class="period-selector">
-        <button class="period-btn active" data-period="7">Last 7 Days</button>
-        <button class="period-btn" data-period="30">Last 30 Days</button>
-        <button class="period-btn" data-period="90">Last 90 Days</button>
-        <button class="period-btn" data-period="365">Last Year</button>
-        <button class="period-btn" data-period="all">All Time</button>
+      <div class="placeholder">
+        <i class="fas fa-chart-bar" style="font-size:2.5rem;"></i>
+        <h2>Analytics coming soon</h2>
+        <p>Track your sales, views, and performance here in the future.</p>
       </div>
-    </div>
-
-    <!-- Key Metrics -->
-    <div class="analytics-metrics">
-      <div class="metric-card">
-        <div class="metric-icon">💰</div>
-        <div class="metric-info">
-          <h4>Total Revenue</h4>
-          <div class="metric-value" id="totalRevenue">$0</div>
-          <div class="metric-change positive" id="revenueChange">+0%</div>
-        </div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-icon">📦</div>
-        <div class="metric-info">
-          <h4>Products Sold</h4>
-          <div class="metric-value" id="productsSold">0</div>
-          <div class="metric-change positive" id="salesChange">+0%</div>
-        </div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-icon">💵</div>
-        <div class="metric-info">
-          <h4>Average Order Value</h4>
-          <div class="metric-value" id="avgOrderValue">$0</div>
-          <div class="metric-change neutral" id="aovChange">+0%</div>
-        </div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-icon">📈</div>
-        <div class="metric-info">
-          <h4>Conversion Rate</h4>
-          <div class="metric-value" id="conversionRate">0%</div>
-          <div class="metric-change positive" id="conversionChange">+0%</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Charts Section -->
-    <div class="charts-section">
-      <div class="chart-container">
-        <h3>Revenue Trend</h3>
-        <canvas id="revenueChart" width="400" height="200"></canvas>
-      </div>
-      <div class="chart-container">
-        <h3>Sales by Category</h3>
-        <canvas id="categoryChart" width="400" height="200"></canvas>
-      </div>
-    </div>
-
-    <!-- Product Performance -->
-    <div class="performance-section">
-      <h3>Product Performance</h3>
-      <div class="performance-table-container">
-        <table class="performance-table">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Category</th>
-              <th>Sales</th>
-              <th>Revenue</th>
-              <th>Views</th>
-              <th>Conversion</th>
-              <th>Rating</th>
-            </tr>
-          </thead>
-          <tbody id="performanceTableBody">
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Customer Insights -->
-    <div class="insights-section">
-      <div class="insights-grid">
-        <div class="insight-card">
-          <h4>Top Customers</h4>
-          <div id="topCustomers" class="customers-list">
-            <!-- Top customers will be populated by JavaScript -->
-          </div>
-        </div>
-        <div class="insight-card">
-          <h4>Geographic Distribution</h4>
-          <div id="geoDistribution" class="geo-chart">
-            <!-- Geographic data will be populated by JavaScript -->
-          </div>
-        </div>
-        <div class="insight-card">
-          <h4>Sales by Time</h4>
-          <div id="timeDistribution" class="time-chart">
-            <!-- Time distribution will be populated by JavaScript -->
-          </div>
-        </div>
-        <div class="insight-card">
-          <h4>Revenue Sources</h4>
-          <div id="revenueSources" class="sources-chart">
-            <!-- Revenue sources will be populated by JavaScript -->
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Recommendations -->
-    <div class="recommendations-section">
-      <h3>💡 Recommendations</h3>
-      <div id="recommendations" class="recommendations-list">
-        <!-- Recommendations will be populated by JavaScript -->
-      </div>
-    </div>
+    </main>
   </div>
-  <script src="../../assets/js/script.js"></script>
 </body>
 </html> 

@@ -143,6 +143,56 @@ class DigitalMarketplaceAPI {
     });
   }
 
+  // Cart Methods
+  async getCart() {
+    return this.request('/cart');
+  }
+
+  async addToCart(productId, quantity = 1) {
+    return this.request('/cart/add', {
+      method: 'POST',
+      body: JSON.stringify({ productId, quantity }),
+    });
+  }
+
+  async updateCartItem(productId, quantity) {
+    return this.request('/cart/update', {
+      method: 'PUT',
+      body: JSON.stringify({ productId, quantity }),
+    });
+  }
+
+  async removeFromCart(productId) {
+    return this.request(`/cart/remove/${productId}`, {
+      method: 'DELETE',
+    });
+  }
+
+  async clearCart() {
+    return this.request('/cart/clear', {
+      method: 'DELETE',
+    });
+  }
+
+  // Payment Methods
+  async createPaymentIntent(items, currency = 'usd') {
+    return this.request('/payments/create-payment-intent', {
+      method: 'POST',
+      body: JSON.stringify({ items, currency }),
+    });
+  }
+
+  async confirmOrder(paymentIntentId, items, paymentMethod) {
+    return this.request('/payments/confirm-order', {
+      method: 'POST',
+      body: JSON.stringify({ paymentIntentId, items, paymentMethod }),
+    });
+  }
+
+  async getPaymentMethods() {
+    return this.request('/payments/methods');
+  }
+
   // Order Methods
   async getOrders() {
     return this.request('/orders');
@@ -198,56 +248,74 @@ class DataMigration {
           const userData = {
             name: user.name,
             email: user.email,
-            password: user.password || 'defaultPassword123', // You may need to handle this
-            role: user.role,
-            businessName: user.businessName,
-            businessType: user.businessType,
-            speciality: user.speciality,
+            password: user.password,
+            role: user.role || 'buyer'
           };
 
           const response = await api.register(userData);
           if (response.success) {
             migratedUsers.push(user.email);
-            console.log(`✅ Migrated user: ${user.email}`);
           }
         } catch (error) {
-          console.log(`⚠️ User ${user.email} may already exist or migration failed:`, error.message);
+          console.error(`Failed to migrate user ${user.email}:`, error);
         }
       }
 
+      console.log(`Successfully migrated ${migratedUsers.length} users`);
       return migratedUsers;
     } catch (error) {
-      console.error('Migration error:', error);
-      return [];
+      console.error('Migration failed:', error);
+      throw error;
+    }
+  }
+
+  // Migrate localStorage products to MongoDB
+  async migrateProducts() {
+    try {
+      const localProducts = JSON.parse(localStorage.getItem('products') || '[]');
+      const migratedProducts = [];
+
+      for (const product of localProducts) {
+        try {
+          const productData = {
+            title: product.name,
+            description: product.description,
+            price: product.price,
+            category: product.category || 'other',
+            image: product.image || '',
+            fileUrl: product.fileUrl || ''
+          };
+
+          const response = await api.createProduct(productData);
+          if (response.success) {
+            migratedProducts.push(product.name);
+          }
+        } catch (error) {
+          console.error(`Failed to migrate product ${product.name}:`, error);
+        }
+      }
+
+      console.log(`Successfully migrated ${migratedProducts.length} products`);
+      return migratedProducts;
+    } catch (error) {
+      console.error('Product migration failed:', error);
+      throw error;
     }
   }
 
   // Test API connection
   async testConnection() {
     try {
-      const health = await api.healthCheck();
-      console.log('✅ API Connection successful:', health);
+      const response = await api.healthCheck();
+      console.log('API connection successful:', response);
       return true;
     } catch (error) {
-      console.error('❌ API Connection failed:', error);
+      console.error('API connection failed:', error);
       return false;
     }
   }
 }
 
-// Create migration instance
-const migration = new DataMigration();
-
-// Auto-test connection when script loads
-migration.testConnection().then(connected => {
-  if (connected) {
-    console.log('🚀 Digital Marketplace API is ready!');
-    console.log('📡 Backend URL:', API_BASE_URL);
-  } else {
-    console.warn('⚠️ Backend API is not available. Using localStorage fallback.');
-  }
-});
-
-// Export for use in other scripts
-window.DigitalMarketplaceAPI = api;
-window.DataMigration = migration; 
+// Export for use in other files
+window.api = api;
+window.DataMigration = DataMigration; 

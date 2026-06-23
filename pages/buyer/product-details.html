@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - DigiHub</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-dark: #5a6fd8;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --bg-tertiary: #f3f4f6;
+      --border: #e5e7eb;
+      --border-light: #f3f4f6;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      transition: all 0.3s;
+    }
+
+    .cart-icon:hover {
+      background: var(--bg-secondary);
+      color: var(--primary);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--error);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      border-color: var(--primary);
+    }
+
+    .btn-large {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 1rem 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* Product Layout */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 3rem;
+      padding: 2rem 0;
+    }
+
+    /* Product Gallery */
+    .product-gallery {
+      background: var(--bg-primary);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .main-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .thumbnail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .thumbnail {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .thumbnail:hover,
+    .thumbnail.active {
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    /* Product Info */
+    .product-info {
+      background: var(--bg-primary);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .product-category {
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .stars {
+      color: var(--warning);
+      font-size: 1rem;
+    }
+
+    .rating-count {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .current-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .original-price {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .discount-badge {
+      background: var(--error);
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+    }
+
+    .meta-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .meta-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .meta-value {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .quantity-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .quantity-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .quantity-input {
+      width: 60px;
+      height: 40px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .action-buttons .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .wishlist-btn {
+      width: 50px;
+      height: 50px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      color: var(--text-secondary);
+    }
+
+    .wishlist-btn:hover,
+    .wishlist-btn.active {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Product Details */
+    .product-details {
+      margin-top: 3rem;
+    }
+
+    .details-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 2rem;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.3s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .tab-content {
+      background: var(--bg-primary);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .description-content {
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    .description-content h3 {
+      color: var(--text-primary);
+      margin: 1.5rem 0 1rem 0;
+      font-size: 1.25rem;
+    }
+
+    .description-content ul {
+      margin: 1rem 0;
+      padding-left: 1.5rem;
+    }
+
+    .description-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Reviews */
+    .reviews-section {
+      margin-top: 2rem;
+    }
+
+    .review-item {
+      border-bottom: 1px solid var(--border-light);
+      padding: 1.5rem 0;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    .reviewer-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .review-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .review-rating {
+      color: var(--warning);
+      font-size: 0.9rem;
+    }
+
+    .review-content {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Related Products */
+    .related-products {
+      margin-top: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .product-content {
+      padding: 1rem;
+    }
+
+    .product-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .product-actions .btn {
+      flex: 1;
+      justify-content: center;
+      font-size: 0.8rem;
+      padding: 0.5rem 1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .product-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .product-info {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .thumbnail-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .details-tabs {
+        flex-direction: column;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-gallery,
+      .product-info {
+        padding: 1rem;
+      }
+
+      .main-image {
+        height: 300px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="../index.html" class="logo">DigiHub</a>
+        
+        <div class="nav-actions">
+          <a href="../index.html" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i>
+            Back to Browse
+          </a>
+          
+          <a href="shopping-cart.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> / 
+      <a href="../index.html">Products</a> / 
+      <span id="productTitle">Product Details</span>
+    </div>
+  </div>
+
+  <!-- Product Layout -->
+  <main class="container">
+    <div class="product-layout">
+      <!-- Product Gallery -->
+      <section class="product-gallery">
+        <img src="" alt="" class="main-image" id="mainImage">
+        <div class="thumbnail-grid" id="thumbnailGrid">
+          <!-- Thumbnails will be loaded here -->
+        </div>
+      </section>
+
+      <!-- Product Info -->
+      <section class="product-info">
+        <div class="product-category" id="productCategory">Category</div>
+        <h1 class="product-title" id="productTitle">Product Title</h1>
+        
+        <div class="product-rating">
+          <div class="stars" id="productStars">★★★★★</div>
+          <span class="rating-count" id="ratingCount">(0 reviews)</span>
+        </div>
+
+        <div class="product-price">
+          <div class="current-price" id="currentPrice">$0.00</div>
+          <div class="original-price" id="originalPrice" style="display: none;">$0.00</div>
+          <div class="discount-badge" id="discountBadge" style="display: none;">Save 20%</div>
+        </div>
+
+        <div class="product-meta">
+          <div class="meta-item">
+            <span class="meta-label">Seller</span>
+            <span class="meta-value" id="productSeller">Seller Name</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Downloads</span>
+            <span class="meta-value" id="productDownloads">0</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">File Size</span>
+            <span class="meta-value" id="fileSize">0 MB</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Last Updated</span>
+            <span class="meta-value" id="lastUpdated">Today</span>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <div class="quantity-selector">
+            <label>Quantity:</label>
+            <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+            <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="10">
+            <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-primary btn-large" onclick="addToCart()">
+              <i class="fas fa-cart-plus"></i>
+              Add to Cart
+            </button>
+            <button class="wishlist-btn" id="wishlistBtn" onclick="toggleWishlist()">
+              <i class="fas fa-heart"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Product Details -->
+    <section class="product-details">
+      <div class="details-tabs">
+        <button class="tab-btn active" onclick="showTab('description')">Description</button>
+        <button class="tab-btn" onclick="showTab('features')">Features</button>
+        <button class="tab-btn" onclick="showTab('reviews')">Reviews</button>
+        <button class="tab-btn" onclick="showTab('support')">Support</button>
+      </div>
+
+      <!-- Description Tab -->
+      <div class="tab-content">
+        <div class="tab-panel active" id="description">
+          <div class="description-content" id="descriptionContent">
+            <!-- Description content will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Features Tab -->
+        <div class="tab-panel" id="features">
+          <div class="description-content" id="featuresContent">
+            <!-- Features content will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div class="tab-panel" id="reviews">
+          <div class="reviews-section" id="reviewsSection">
+            <!-- Reviews will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Support Tab -->
+        <div class="tab-panel" id="support">
+          <div class="description-content">
+            <h3>Support & Documentation</h3>
+            <p>Need help with this product? We're here to assist you!</p>
+            
+            <h3>Contact Seller</h3>
+            <p>If you have any questions about this product, feel free to contact the seller directly.</p>
+            
+            <h3>Documentation</h3>
+            <p>Comprehensive documentation and tutorials are included with your purchase.</p>
+            
+            <h3>Updates</h3>
+            <p>This product receives regular updates and improvements. You'll be notified of new versions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+      <h2 class="section-title">You Might Also Like</h2>
+      <div class="products-grid" id="relatedProducts">
+        <!-- Related products will be loaded here -->
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Sample product data
+    const products = {
+      1: {
+        id: 1,
+        title: "Professional Music Loops Bundle",
+        category: "Music & Audio",
+        price: 29.99,
+        originalPrice: 39.99,
+        rating: 4.8,
+        ratingCount: 124,
+        seller: "AudioMaster",
+        downloads: 1250,
+        fileSize: "45.2 MB",
+        lastUpdated: "2 days ago",
+        image: "../../assets/images/music.jpeg",
+        images: [
+          "../../assets/images/music.jpeg",
+          "../../assets/images/books.jpeg",
+          "../../assets/images/photo.jpeg"
+        ],
+        description: `
+          <h3>Professional Music Loops Bundle</h3>
+          <p>Transform your creative projects with this comprehensive collection of 50 high-quality royalty-free music loops. Perfect for videos, podcasts, presentations, and any multimedia project that needs professional audio.</p>
+          
+          <h3>What's Included</h3>
+          <ul>
+            <li>50 professionally crafted music loops</li>
+            <li>Multiple genres: Electronic, Ambient, Rock, Jazz, Classical</li>
+            <li>High-quality 320kbps MP3 files</li>
+            <li>WAV format for professional use</li>
+            <li>Detailed BPM and key information</li>
+            <li>Commercial license included</li>
+          </ul>
+          
+          <h3>Perfect For</h3>
+          <ul>
+            <li>Video production and editing</li>
+            <li>Podcast intros and outros</li>
+            <li>Presentation backgrounds</li>
+            <li>Social media content</li>
+            <li>Commercial projects</li>
+          </ul>
+          
+          <h3>Technical Specifications</h3>
+          <ul>
+            <li>Format: MP3 (320kbps) + WAV (44.1kHz/16-bit)</li>
+            <li>Total Duration: 2+ hours of music</li>
+            <li>BPM Range: 60-180 BPM</li>
+            <li>Compatible with all major DAWs and video editors</li>
+          </ul>
+        `,
+        features: `
+          <h3>Key Features</h3>
+          <ul>
+            <li><strong>Professional Quality:</strong> All loops are professionally mixed and mastered</li>
+            <li><strong>Royalty-Free:</strong> Use in commercial projects without additional fees</li>
+            <li><strong>Multiple Formats:</strong> Both MP3 and WAV formats included</li>
+            <li><strong>Detailed Documentation:</strong> Complete BPM and key information</li>
+            <li><strong>Easy Integration:</strong> Works seamlessly with all major software</li>
+            <li><strong>Regular Updates:</strong> New loops added monthly</li>
+          </ul>
+        `,
+        reviews: [
+          {
+            id: 1,
+            name: "Sarah M.",
+            rating: 5,
+            date: "2 days ago",
+            content: "Amazing quality! These loops are perfect for my video projects. The variety of genres is impressive and the sound quality is outstanding."
+          },
+          {
+            id: 2,
+            name: "Mike R.",
+            rating: 5,
+            date: "1 week ago",
+            content: "Great value for money. I've used these in several commercial projects and they work perfectly. Highly recommended!"
+          },
+          {
+            id: 3,
+            name: "Lisa K.",
+            rating: 4,
+            date: "2 weeks ago",
+            content: "Very good quality loops. The only minor issue is that some loops could be a bit longer, but overall excellent product."
+          }
+        ]
+      }
+    };
+
+    let currentProduct = null;
+    let currentImageIndex = 0;
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadProduct();
+      updateCartCount();
+      checkWishlistStatus();
+    });
+
+    // Load product data
+    function loadProduct() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id') || 1;
+      
+      currentProduct = products[productId];
+      if (!currentProduct) {
+        window.location.href = '../index.html';
+        return;
+      }
+
+      // Update page content
+      document.getElementById('productTitle').textContent = currentProduct.title;
+      document.getElementById('productCategory').textContent = currentProduct.category;
+      document.getElementById('currentPrice').textContent = `$${currentProduct.price}`;
+      
+      if (currentProduct.originalPrice > currentProduct.price) {
+        document.getElementById('originalPrice').textContent = `$${currentProduct.originalPrice}`;
+        document.getElementById('originalPrice').style.display = 'block';
+        
+        const discount = Math.round(((currentProduct.originalPrice - currentProduct.price) / currentProduct.originalPrice) * 100);
+        document.getElementById('discountBadge').textContent = `Save ${discount}%`;
+        document.getElementById('discountBadge').style.display = 'block';
+      }
+
+      document.getElementById('productSeller').textContent = currentProduct.seller;
+      document.getElementById('productDownloads').textContent = currentProduct.downloads.toLocaleString();
+      document.getElementById('fileSize').textContent = currentProduct.fileSize;
+      document.getElementById('lastUpdated').textContent = currentProduct.lastUpdated;
+
+      // Update rating
+      const stars = '★'.repeat(Math.floor(currentProduct.rating)) + '☆'.repeat(5 - Math.floor(currentProduct.rating));
+      document.getElementById('productStars').textContent = stars;
+      document.getElementById('ratingCount').textContent = `(${currentProduct.ratingCount} reviews)`;
+
+      // Load images
+      loadImages();
+      
+      // Load content
+      document.getElementById('descriptionContent').innerHTML = currentProduct.description;
+      document.getElementById('featuresContent').innerHTML = currentProduct.features;
+      loadReviews();
+      
+      // Load related products
+      loadRelatedProducts();
+    }
+
+    // Load product images
+    function loadImages() {
+      const mainImage = document.getElementById('mainImage');
+      const thumbnailGrid = document.getElementById('thumbnailGrid');
+      
+      mainImage.src = currentProduct.images[0];
+      mainImage.alt = currentProduct.title;
+      
+      thumbnailGrid.innerHTML = currentProduct.images.map((image, index) => `
+        <img src="${image}" alt="${currentProduct.title}" class="thumbnail ${index === 0 ? 'active' : ''}" 
+             onclick="changeMainImage(${index})">
+      `).join('');
+    }
+
+    // Change main image
+    function changeMainImage(index) {
+      const mainImage = document.getElementById('mainImage');
+      const thumbnails = document.querySelectorAll('.thumbnail');
+      
+      mainImage.src = currentProduct.images[index];
+      currentImageIndex = index;
+      
+      thumbnails.forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === index);
+      });
+    }
+
+    // Load reviews
+    function loadReviews() {
+      const reviewsSection = document.getElementById('reviewsSection');
+      
+      if (currentProduct.reviews.length === 0) {
+        reviewsSection.innerHTML = '<p>No reviews yet. Be the first to review this product!</p>';
+        return;
+      }
+      
+      reviewsSection.innerHTML = currentProduct.reviews.map(review => `
+        <div class="review-item">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">${review.name.charAt(0)}</div>
+              <div>
+                <div class="reviewer-name">${review.name}</div>
+                <div class="review-date">${review.date}</div>
+              </div>
+            </div>
+            <div class="review-rating">
+              ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}
+            </div>
+          </div>
+          <div class="review-content">${review.content}</div>
+        </div>
+      `).join('');
+    }
+
+    // Load related products
+    function loadRelatedProducts() {
+      const relatedGrid = document.getElementById('relatedProducts');
+      
+      // Get 4 random products (excluding current)
+      const allProducts = Object.values(products).filter(p => p.id !== currentProduct.id);
+      const related = allProducts.slice(0, 4);
+      
+      relatedGrid.innerHTML = related.map(product => `
+        <div class="product-card">
+          <img src="${product.image}" alt="${product.title}" class="product-image">
+          <div class="product-content">
+            <h3 class="product-title">${product.title}</h3>
+            <div class="product-price">$${product.price}</div>
+            <div class="product-actions">
+              <button class="btn btn-primary" onclick="viewProduct(${product.id})">
+                <i class="fas fa-eye"></i>
+                View
+              </button>
+              <button class="btn btn-secondary" onclick="addToCart(${product.id})">
+                <i class="fas fa-cart-plus"></i>
+                Add
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Tab functionality
+    function showTab(tabName) {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      
+      tabs.forEach(tab => tab.classList.remove('active'));
+      panels.forEach(panel => panel.classList.remove('active'));
+      
+      event.target.classList.add('active');
+      document.getElementById(tabName).classList.add('active');
+    }
+
+    // Quantity controls
+    function changeQuantity(delta) {
+      const input = document.getElementById('quantityInput');
+      const newValue = Math.max(1, Math.min(10, parseInt(input.value) + delta));
+      input.value = newValue;
+    }
+
+    // Cart functionality
+    function addToCart() {
+      const quantity = parseInt(document.getElementById('quantityInput').value);
+      const product = currentProduct;
+      
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existingItem = cart.find(item => item.id === product.id);
+
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.image,
+          quantity: quantity
+        });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      
+      showNotification('Product added to cart!', 'success');
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      document.getElementById('cartCount').textContent = count;
+    }
+
+    // Wishlist functionality
+    function toggleWishlist() {
+      const btn = document.getElementById('wishlistBtn');
+      let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      
+      if (wishlist.includes(currentProduct.id)) {
+        wishlist = wishlist.filter(id => id !== currentProduct.id);
+        btn.classList.remove('active');
+        showNotification('Removed from wishlist!', 'info');
+      } else {
+        wishlist.push(currentProduct.id);
+        btn.classList.add('active');
+        showNotification('Added to wishlist!', 'success');
+      }
+      
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    }
+
+    function checkWishlistStatus() {
+      const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      const btn = document.getElementById('wishlistBtn');
+      
+      if (wishlist.includes(currentProduct.id)) {
+        btn.classList.add('active');
+      }
+    }
+
+    // Product navigation
+    function viewProduct(productId) {
+      window.location.href = `product-details.html?id=${productId}`;
+    }
+
+    // Notification system
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification notification-${type}`;
+      notification.textContent = message;
+      
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 1rem 1.5rem;
+        border-radius: var(--radius-md);
+        color: white;
+        font-weight: 500;
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+        background: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--error)' : 'var(--primary)'};
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+
+    // Add CSS for notification animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html> 
